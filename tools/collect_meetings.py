@@ -49,6 +49,26 @@ FIELDS = ["board", "kind", "meeting_date", "title", "url", "posted", "folder_url
 
 BASE = "https://www.wiltonnh.gov"
 LIST_SERVICE = BASE + "/portal/svc/ContentItemSvc.asmx/GetItemList"
+# The town's document widget sends its display settings with every listing request;
+# the service answers HTTP 500 without them. These are the values its own page uses.
+WIDGET_PARAMS = json.dumps({
+    "ContextId": 13881920, "OneLink": "/cms/One.aspx",
+    "RawUrl": "/cms/One.aspx?pageId=13746911&portalId=13599924&objectId.273373=13905237&contextId.273373=13881920&parentId.273373=13881926",
+    "Extension": "273373", "ClientId": "ctl00_ContentPlaceHolder1_ctl12", "Place": "cms",
+    "ThisRequest": "https://www.wiltonnh.gov:443/cms/One.aspx?pageId=13746911&portalId=13599924&objectId.273373=13905237&contextId.273373=13881920&parentId.273373=13881926",
+    "Link": "/cms/One.aspx?portalId=13599924&pageId=13746911&objectId.273373=13905237&contextId.273373=13881920",
+    "PortalId": "13599924", "PageId": "13746911", "HideDescription": True,
+    "ShowDispSettings": False, "ShowSecurity": False, "ShowActivity": False, "ShowSubscription": True, "id": 5,
+    "csFolder.html": "/Common/controls/ContentItemModern/Controls/csFolder.html",
+    "csFile.html": "/Common/controls/ContentItemModern/Controls/csFile.html",
+    "csLink.html": "/Common/controls/ContentItemModern/Controls/csLink.html",
+    "csMove.html": "/Common/controls/ContentItemModern/Controls/csMove.html",
+    "csDisplaySettings.html": "/Common/controls/ContentItemModern/Controls/csDisplaySettings.html",
+    "csFileProps.html": "/Common/controls/ContentItemModern/Controls/csFileProps.html",
+    "csContentActivity.html": "/Common/controls/ContentItemModern/Controls/csContentActivity.html",
+    "csContentAlert.html": "/Common/controls/ContentItemModern/Controls/csContentAlert.html",
+    "searchVal": "", "Segment": "https://www.wiltonnh.gov/cms/One.aspx", "InstanceId": "273373",
+}, separators=(",", ":"))
 FOLDER_LINK = (BASE + "/cms/One.aspx?pageId=13746911&portalId=13599924"
                "&objectId.273373={id}&contextId.273373=13881920&parentId.273373={parent}")
 
@@ -98,11 +118,12 @@ class Client:
         wait = self.last + self.delay - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        body = json.dumps({"parentId": int(folder_id)}).encode()
+        body = json.dumps({"parentId": str(folder_id), "Params": WIDGET_PARAMS}).encode()
         req = urllib.request.Request(LIST_SERVICE, data=body, method="POST", headers={
             "User-Agent": self.ua,
             "Content-Type": "application/json; charset=utf-8",
             "Accept": "application/json",
+            "requestFrom": "contentItem",
         })
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -169,6 +190,8 @@ def walk(client, board, kind, folder_id, parent_id, only_years, rows, year=None,
         if it.get("Type") == "content_folder":
             y = name if re.fullmatch(r"(19|20)\d\d", name) else year
             if depth == 0 and only_years and y and int(y) not in only_years:
+                continue
+            if it.get("ChildrenCount") == 0:
                 continue
             if depth < 3:
                 walk(client, board, kind, it["ObjectId"], folder_id, only_years, rows, y, depth + 1)

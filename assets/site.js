@@ -247,6 +247,8 @@
       const unspent = t[L].budget - t[L].actual;
       const tsrc = (y) => cite((d.trust.find((r) => +r.year_end === y) || {}).source || "", site);
       fill("lede", `In ${L} the town spent <b>${short(t[L].actual)}</b> on day-to-day operations, <b>${pct(t[L].actual / t[C].actual - 1)}</b> more than in ${C}, and left <b>${short(unspent)}</b> of its operating budget unspent. Money held in trust and capital reserve funds reached <b>${short(trust[t1])}</b> at the end of ${t1}, about <b>${(trust[t1] / trust[t0]).toFixed(1)} times</b> what it was at the end of ${t0}.`);
+      const ks = document.querySelectorAll(".tile .k");
+      [`Operating spending, ${L}`, `Budget left unspent, ${L}`, `Trust & reserve funds, end of ${t1}`, `Capital spending, ${L}`].forEach((txt, i) => { if (ks[i]) ks[i].textContent = txt; });
       fill("t-spent", short(t[L].actual)); fill("t-spent-n", `vs ${short(t[C].actual)} in ${C}` + srcLine(`${catSrc(d, L)}; ${catSrc(d, C)}`));
       fill("t-unspent", short(unspent)); fill("t-unspent-n", `of a ${short(t[L].budget)} operating budget (${pct(unspent / t[L].budget)})` + srcLine(catSrc(d, L)));
       fill("t-trust", short(trust[t1])); fill("t-trust-n", `up from ${short(trust[t0])} at end of ${t0}` + srcLine(`${tsrc(t1)}; ${tsrc(t0)}`));
@@ -356,9 +358,65 @@
   };
 
   // ---------- boot ----------
+  // ---------- year range: "#from-2022-to-2025" in the address, shared across pages ----------
+  function readRange(all) {
+    const lo = all[0], hi = all[all.length - 1];
+    let m = location.hash.match(/^#from-(\d{4})-to-(\d{4})$/);
+    if (!m) { try { const v = sessionStorage.getItem("wiltonRange"); if (v) m = ("#" + v).match(/^#from-(\d{4})-to-(\d{4})$/); } catch (e) {} }
+    let f = m ? +m[1] : lo, t = m ? +m[2] : hi;
+    if (!all.includes(f)) f = lo; if (!all.includes(t)) t = hi;
+    if (f >= t) { f = lo; t = hi; }
+    return { f, t, lo, hi, isAll: f === lo && t === hi };
+  }
+  function applyRange(d, r) {
+    const inR = (y) => +y >= r.f && +y <= r.t;
+    d.categories = d.categories.filter((x) => inR(x.year));
+    d.departments = d.departments.filter((x) => inR(x.year));
+    d.capital = d.capital.filter((x) => inR(x.year));
+    d.trust = d.trust.filter((x) => +x.year_end >= r.f - 1 && +x.year_end <= r.t); // balance at the end of the year before the range starts
+    d.site.latestYear = r.t;
+    d.site.compareYear = r.f;
+  }
+  function rangeBar(all, r) {
+    const bar = document.createElement("div");
+    bar.className = "rangebar";
+    const opts = (sel) => all.map((y) => `<option${y === sel ? " selected" : ""}>${y}</option>`).join("");
+    bar.innerHTML = `<div class="wrap"><span class="rb-k">Showing years</span>
+      <label class="vh" for="rb-from">From</label><select id="rb-from">${opts(r.f)}</select>
+      <span>to</span>
+      <label class="vh" for="rb-to">To</label><select id="rb-to">${opts(r.t)}</select>
+      <span class="rb-presets">${[["All years", r.lo, r.hi], ["Last 4 years", Math.max(r.lo, r.hi - 3), r.hi], ["Since 2019", Math.max(r.lo, 2019), r.hi]]
+        .map(([t, f, to]) => `<button type="button" data-f="${f}" data-t="${to}"${f === r.f && to === r.t ? ' aria-pressed="true"' : ""}>${t}</button>`).join("")}</span></div>`;
+    const go = (f, t, changed) => {
+      f = +f; t = +t;
+      if (f >= t) {
+        if (changed === "to") { f = Math.max(r.lo, t - 1); t = f + 1; }
+        else { t = Math.min(r.hi, f + 1); f = t - 1; }
+      }
+      const h = `from-${f}-to-${t}`;
+      try { sessionStorage.setItem("wiltonRange", h); } catch (e) {}
+      location.hash = h; location.reload();
+    };
+    bar.querySelector("#rb-from").addEventListener("change", (e) => go(e.target.value, bar.querySelector("#rb-to").value, "from"));
+    bar.querySelector("#rb-to").addEventListener("change", (e) => go(bar.querySelector("#rb-from").value, e.target.value, "to"));
+    bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go(b.dataset.f, b.dataset.t)));
+    document.querySelector("header.site").after(bar);
+    // keep the chosen range when moving between pages
+    if (!r.isAll) document.querySelectorAll('nav.main a, .cards-links a, main a[href$=".html"]').forEach((a) => { a.href = a.getAttribute("href") + `#from-${r.f}-to-${r.t}`; });
+  }
+
   load().then((d) => {
     layout(d.site);
-    (pages[document.body.dataset.page] || (() => {}))(d);
+    const page = document.body.dataset.page;
+    if (["overview", "spending", "savings"].includes(page)) {
+      const all = [...new Set(d.categories.map((x) => +x.year))].sort();
+      const r = readRange(all);
+      applyRange(d, r);
+      rangeBar(all, r);
+      document.querySelectorAll("[data-year]").forEach((e) => { const y = +e.dataset.year; if (y < r.f || y > r.t) e.hidden = true; });
+      window.addEventListener("hashchange", () => { const n = readRange(all); if (n.f !== r.f || n.t !== r.t) location.reload(); });
+    }
+    (pages[page] || (() => {}))(d);
   }).catch((err) => {
     console.error(err);
     const m = document.querySelector("main .wrap") || document.body;

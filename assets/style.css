@@ -157,3 +157,11 @@ details { margin: 12px 0 4px; }
 details summary { cursor: pointer; color: var(--link); font-size: 15px; }
 details[open] summary { margin-bottom: 8px; }
 .btn { display: inline-block; background: var(--s1); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; margin-bottom: 8px; }
+.rangebar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.rangebar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
+.rb-k { font-weight: 600; margin-right: 4px; }
+.rb-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.rb-presets button { font: inherit; font-size: 14px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+.rb-presets button[aria-pressed="true"] { background: var(--s1); border-color: var(--s1); color: #fff; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 640px) { .rb-presets { margin-left: 0; width: 100%; } }

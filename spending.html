@@ -10,11 +10,29 @@
 </head>
 <body data-page="spending">
 <main><div class="wrap">
-  <h1>Approved budget vs. what was spent</h1>
-  <p class="lede">Each year voters approve a budget at Town Meeting. Each row below shows that approved amount next to what the town actually spent.</p>
+  <h1>Spending in detail</h1>
+  <p class="lede">Each year voters approve a budget at Town Meeting. This page breaks down where the money went and compares what was approved with what was actually spent.</p>
+  <p class="sub">Jump to: <a href="#share">Where each dollar went</a> · <a href="#trend">Totals by year</a> · <a href="#cats">Categories</a> · <a href="#depts">Departments</a> · <a href="#history">One department over time</a> · <a href="#all">All department data</a></p>
 
-  <section class="card">
-    <h2>By category</h2>
+  <section class="card" id="share">
+    <h2>Where each dollar went</h2>
+    <p class="take" id="share-take"></p>
+    <div class="controls"><label for="share-year">Year</label><select id="share-year"></select><span class="sub" id="share-total" style="margin:0 0 0 8px"></span></div>
+    <div id="share-bars"></div>
+    <p class="src" id="share-src"></p>
+  </section>
+
+  <section class="card" id="trend">
+    <h2>Total operating spending by year</h2>
+    <p class="take" id="trend-take"></p>
+    <div id="trend-cols"></div>
+    <p class="sub" style="margin-top:10px">2018 (gray) is not directly comparable. Capital purchases and reserve deposits are counted separately, on <a href="savings.html">Savings &amp; projects</a>.</p>
+    <details><summary>See approved, spent and unspent for each year</summary><div id="trend-table"></div></details>
+    <p class="src" id="trend-src"></p>
+  </section>
+
+  <section class="card" id="cats">
+    <h2>Approved vs. spent, by category</h2>
     <p class="take" id="cat-take"></p>
     <div class="controls"><label for="year">Year</label><select id="year"></select></div>
     <div id="cat-pairs"></div>
@@ -22,8 +40,8 @@
     <p class="src" id="cat-src"></p>
   </section>
 
-  <section class="card">
-    <h2>By department</h2>
+  <section class="card" id="depts">
+    <h2>Approved vs. spent, by department</h2>
     <p class="take" id="dept-take"></p>
     <div class="controls"><label for="dyear">Year</label><select id="dyear"></select></div>
     <div id="dept-pairs"></div>
@@ -32,7 +50,7 @@
     <p class="src" id="dept-src"></p>
   </section>
 
-  <section class="card">
+  <section class="card" id="history">
     <h2>One department, year by year</h2>
     <p class="take" id="hist-take"></p>
     <div class="controls"><label for="dept">Department</label><select id="dept"></select></div>
@@ -40,11 +58,12 @@
     <p class="src" id="hist-src"></p>
   </section>
 
-  <section class="card">
+  <section class="card" id="all">
     <h2 id="dept-table-h">Unspent budget by department</h2>
     <p class="sub">Approved budget minus actual spending, added up across all years shown. Unspent operating money lapses to the town's fund balance at year end.</p>
     <div id="dept-table"></div>
     <p class="src" id="dept-table-src"></p>
+    <details><summary>See every department, every year, with its source page</summary><div id="dept-all"></div></details>
   </section>
 </div></main>
 </body>

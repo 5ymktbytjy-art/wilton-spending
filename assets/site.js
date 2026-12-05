@@ -97,6 +97,80 @@
     document.body.append(footer);
   }
 
+  // ---------- SVG helpers (color chart on the home page) ----------
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function svg(el, w, h) {
+    el.innerHTML = "";
+    const s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    s.setAttribute("role", "img");
+    el.append(s);
+    const tip = document.createElement("div"); tip.className = "tip"; el.append(tip);
+    return { s, tip };
+  }
+  function n(parent, tag, attrs, text) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    parent.append(e); return e;
+  }
+  function showTip(el, tip, ev, title, rows) {
+    tip.innerHTML = `<b>${esc(title)}</b>` + rows.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("");
+    tip.style.display = "block";
+    const r = el.getBoundingClientRect();
+    let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+    if (x + tip.offsetWidth > r.width) x = ev.clientX - r.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, x) + "px"; tip.style.top = y + "px";
+  }
+  const hideTip = (tip) => () => { tip.style.display = "none"; };
+  const niceMax = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((c) => m <= c)) * p; };
+  function yGrid(g, max, x0, x1, y) {
+    const lead = max / Math.pow(10, Math.floor(Math.log10(max)));
+    const steps = { 1.5: 3, 3: 3, 6: 3, 2.5: 5, 5: 5, 10: 5 }[lead] || 4;
+    const gg = n(g, "g", { class: "grid" });
+    for (let i = 0; i <= steps; i++) {
+      const v = (max / steps) * i, yy = y(v);
+      if (i > 0) n(gg, "line", { x1: x0, x2: x1, y1: yy, y2: yy });
+      n(g, "text", { x: x0 - 8, y: yy + 4, "text-anchor": "end" }, tick(v));
+    }
+    n(g, "line", { class: "baseline", x1: x0, x2: x1, y1: y(0), y2: y(0) });
+  }
+  // rounded-top bar path anchored to the baseline
+  function barPath(x, y, w, h, r = 4) {
+    r = Math.min(r, w / 2, h);
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  }
+
+  // Stacked columns: spending by category per year
+  function stackedChart(el, data, site) {
+    const years = [...new Set(data.map((r) => +r.year))].sort();
+    const W = 760, H = 340, m = { l: 56, r: 10, t: 10, b: 28 };
+    const totals = years.map((y) => data.filter((r) => +r.year === y).reduce((s, r) => s + +r.actual, 0));
+    const max = niceMax(Math.max(...totals));
+    const { s, tip } = svg(el, W, H);
+    s.setAttribute("aria-label", "Stacked columns of actual operating spending by category for each year");
+    const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
+    yGrid(s, max, m.l, W - m.r, y);
+    const band = (W - m.l - m.r) / years.length, bw = Math.min(56, band * 0.6);
+    years.forEach((yr, i) => {
+      const x = m.l + band * i + (band - bw) / 2;
+      let acc = 0;
+      CATS.forEach((c, ci) => {
+        const r = data.find((d) => +d.year === yr && d.category === c); if (!r) return;
+        const v = +r.actual, y0 = y(acc), y1 = y(acc + v);
+        const top = ci === CATS.length - 1;
+        const hgt = Math.max(0, y0 - y1 - (ci > 0 ? 2 : 0));
+        const p = top ? n(s, "path", { d: barPath(x, y1, bw, hgt), fill: `var(--s${ci + 1})` })
+                      : n(s, "rect", { x, y: y1, width: bw, height: hgt, fill: `var(--s${ci + 1})` });
+        p.addEventListener("pointermove", (ev) => showTip(el, tip, ev, `${c}, ${yr}`, [["Spent", usd(v)], ["Approved", usd(+r.budget)], ["Share of year", pct(v / totals[i])], ["Source", r.source]]));
+        p.addEventListener("pointerleave", hideTip(tip));
+        acc += v;
+      });
+      n(s, "text", { x: x + bw / 2, y: y(totals[i]) - 6, "text-anchor": "middle", class: i === years.length - 1 ? "label-strong" : "" }, short(totals[i]));
+      n(s, "text", { x: x + bw / 2, y: H - m.b + 18, "text-anchor": "middle" }, yr);
+    });
+  }
+
   // ---------- simple HTML charts (values always printed, no hovering needed) ----------
   const fill = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
   const W = (v, max) => Math.max(0.5, (v / max) * 100).toFixed(2) + "%";
@@ -177,7 +251,18 @@
       const cap = d.capital.find((r) => +r.year === L);
       if (cap) { fill("t-cap", short(+cap.actual)); fill("t-cap-n", `of ${short(+cap.budget)} approved for ${L}` + srcLine(cite(cap.source, site))); }
 
-      // Where each year's money went
+      // color chart: operating spending by category, each year
+      const ys = Object.keys(t).sort();
+      const top = CATS.map((c) => ({ c, v: +(d.categories.find((r) => +r.year === L && r.category === c) || {}).actual || 0 })).sort((a, b) => b.v - a.v)[0];
+      fill("stack-take", `Spending grew from <b>${short(t[C].actual)}</b> in ${C} to <b>${short(t[L].actual)}</b> in ${L}. The largest piece in ${L} was <b>${esc(top.c.toLowerCase())}</b>: ${short(top.v)}, about ${centsOf(top.v, t[L].actual)}¢ of every operating dollar.`);
+      stackedChart(document.getElementById("chart-stack"), d.categories, site);
+      fill("stack-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${catSrc(d, y)}</span>`).join(" · "));
+      fill("stack-table", tableHTML(["Year", ...CATS, "Total"], ys.map((y) => [y, ...CATS.map((c) => { const r = d.categories.find((q) => q.year === y && q.category === c); return r ? usd(+r.actual) : ""; }), `<b>${usd(t[y].actual)}</b>`]), [false, ...CATS.map(() => true), true], true));
+    },
+
+    spending(d) {
+      const { site } = d, L = site.latestYear;
+      const t = yearTotals(d.categories);
       const years = Object.keys(t).sort().reverse();
       yearSelect("share-year", years, (y) => {
         const rows = CATS.map((c) => d.categories.find((r) => r.year === y && r.category === c)).filter(Boolean)
@@ -185,21 +270,9 @@
         const tot = t[y].actual, top = rows[0];
         fill("share-take", `In ${y}, <b>${esc(top.label.toLowerCase())}</b> was the largest cost: <b>${short(top.value)}</b>, or about <b>${centsOf(top.value, tot)}¢ of every operating dollar</b>.`);
         fill("share-bars", hbars(rows.map((r) => ({ ...r, note: `${centsOf(r.value, tot)}¢ of each $1` }))));
-        fill("share-total", `Total operating spending in ${y}: <b>${usd(tot)}</b>`);
+        fill("share-total", `Total: <b>${usd(tot)}</b>`);
         fill("share-src", srcLine(catSrc(d, y)));
       }, L);
-
-      // Total by year
-      const ys = Object.keys(t).sort();
-      fill("trend-take", `Operating spending went from <b>${short(t[C].actual)}</b> in ${C} to <b>${short(t[L].actual)}</b> in ${L}, an increase of <b>${short(t[L].actual - t[C].actual)}</b> (${pct(t[L].actual / t[C].actual - 1)}).`);
-      fill("trend-cols", columns(ys.map((y) => ({ label: y, value: t[y].actual, dim: y === "2018" }))));
-      fill("trend-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${y}: ${catSrc(d, y).replace(/^\d{4} Town Report, /, "")}</span>`).join(" · "));
-    },
-
-    spending(d) {
-      const { site } = d, L = site.latestYear;
-      const t = yearTotals(d.categories);
-      const years = Object.keys(t).sort().reverse();
       yearSelect("year", years, (y) => {
         const rows = CATS.map((c) => d.categories.find((r) => r.year === y && r.category === c)).filter(Boolean).map((r) => ({ label: r.category, b: +r.budget, a: +r.actual }));
         const over = rows.filter((r) => r.a > r.b).map((r) => r.label.toLowerCase());
@@ -208,6 +281,12 @@
         fill("cat-note", y === "2018" ? '<p class="note">The 2018 report is laid out differently from later years (ambulance and recycling were shown at full cost), so 2018 is not directly comparable.</p>' : "");
         fill("cat-src", srcLine(catSrc(d, y)));
       }, L);
+
+      const ys = Object.keys(t).sort(), C = site.compareYear;
+      fill("trend-take", `Operating spending went from <b>${short(t[C].actual)}</b> in ${C} to <b>${short(t[L].actual)}</b> in ${L}, an increase of <b>${short(t[L].actual - t[C].actual)}</b> (${pct(t[L].actual / t[C].actual - 1)}).`);
+      fill("trend-cols", columns(ys.map((y) => ({ label: y, value: t[y].actual, dim: y === "2018" }))));
+      fill("trend-table", tableHTML(["Year", "Approved", "Spent", "Left unspent"], ys.map((y) => [y, usd(t[y].budget), usd(t[y].actual), usd(t[y].budget - t[y].actual)]), [false, true, true, true]));
+      fill("trend-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${catSrc(d, y)}</span>`).join(" · "));
 
       const dYears = [...new Set(d.departments.map((r) => r.year))].sort().reverse();
       yearSelect("dyear", dYears, (y) => {
@@ -238,6 +317,7 @@
       }).sort((p, q) => q.u - p.u);
       const first = dYears[dYears.length - 1], last = dYears[0];
       fill("dept-table", tableHTML(["Department", "Approved", "Spent", "Left unspent", "Share unspent"], tot.map((r) => [esc(r.x), usd(r.b), usd(r.a), usd(r.u), pct(r.u / r.b)]), [false, true, true, true, true], true));
+      fill("dept-all", tableHTML(["Year", "Department", "Approved", "Spent", "Difference", "Source"], [...d.departments].sort((a, b) => a.department.localeCompare(b.department) || a.year - b.year).map((r) => [r.year, esc(r.department), usd(+r.budget), usd(+r.actual), usd(+r.budget - +r.actual), `<span class="src">${cite(r.source, site)}</span>`]), [false, false, true, true, true, false], true));
       fill("dept-table-h", `Unspent budget by department, ${first}–${last} combined`);
       fill("dept-table-src", "Sources, each year's budget summary: " + [...dYears].reverse().map((y) => `<span class="nw">${cite((d.departments.find((r) => r.year === y) || {}).source || "", site)}</span>`).join(" · "));
     },
@@ -248,6 +328,7 @@
       const f = tr[0], l = tr[tr.length - 1];
       fill("trust-take", `Trust and capital reserve funds grew from <b>${short(f.v)}</b> at the end of ${f.y} to <b>${short(l.v)}</b> at the end of ${l.y}, an increase of <b>${short(l.v - f.v)}</b>.`);
       fill("trust-cols", columns(tr.map((r) => ({ label: String(r.y), value: r.v }))));
+      fill("trust-table", tableHTML(["Year end", "Balance", "Change from prior year", "Source"], tr.map((r, i) => [r.y, usd(r.v), i ? usd(r.v - tr[i - 1].v) : "", `<span class="src">${cite(r.src, site)}</span>`]), [false, true, true, false], true));
       fill("trust-src", "Sources: " + tr.map((r) => `<span class="nw">end of ${r.y}: ${cite(r.src, site)}</span>`).join(" · "));
 
       const res = d.reserves.map((r) => ({ label: r.fund, value: +r.balance_2025, src: r.source }));
@@ -260,6 +341,7 @@
       const cb = cap.reduce((s, r) => s + r.b, 0), ca = cap.reduce((s, r) => s + r.a, 0);
       fill("cap-take", `From ${cap[0].label} to ${cap[cap.length - 1].label}, voters approved <b>${short(cb)}</b> for capital items and <b>${short(ca)}</b> was spent (${pct(ca / cb)}).`);
       fill("cap-pairs", pairs([...cap].reverse()));
+      fill("cap-table", tableHTML(["Year", "Approved", "Spent", "Difference", "Source"], cap.map((r) => [r.label, usd(r.b), usd(r.a), usd(r.b - r.a), `<span class="src">${cite(r.src, site)}</span>`]), [false, true, true, true, false], true));
       fill("cap-src", "Sources: " + cap.map((r) => `<span class="nw">${cite(r.src, site)}</span>`).join(" · "));
     },
 

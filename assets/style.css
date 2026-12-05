@@ -153,3 +153,6 @@ section.card > h2 + .take { margin-top: 8px; }
   .col.last .col-v { font-size: 12px; }
   .take { font-size: 17px; }
 }
+details { margin: 12px 0 4px; }
+details summary { cursor: pointer; color: var(--link); font-size: 15px; }
+details[open] summary { margin-bottom: 8px; }

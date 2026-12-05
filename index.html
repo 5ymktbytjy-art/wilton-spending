@@ -20,26 +20,27 @@
   </div>
 
   <section class="card">
-    <h2>Where each dollar went</h2>
-    <p class="take" id="share-take"></p>
-    <div class="controls"><label for="share-year">Year</label><select id="share-year"></select><span class="sub" id="share-total" style="margin:0 0 0 8px"></span></div>
-    <div id="share-bars"></div>
-    <p class="src" id="share-src"></p>
+    <h2>Operating spending by category, each year</h2>
+    <p class="take" id="stack-take"></p>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--s1)"></span>General government</li>
+      <li><span class="sw" style="background:var(--s2)"></span>Public safety</li>
+      <li><span class="sw" style="background:var(--s3)"></span>Highways &amp; streets</li>
+      <li><span class="sw" style="background:var(--s4)"></span>Sanitation &amp; water</li>
+      <li><span class="sw" style="background:var(--s5)"></span>Culture &amp; recreation</li>
+      <li><span class="sw" style="background:var(--s6)"></span>Welfare, donations &amp; debt</li>
+    </ul>
+    <div class="chart" id="chart-stack"></div>
+    <p class="sub" style="margin-top:8px">Each color is one category; the number on top is that year's total. Hover or tap a color for its exact amount. 2018 is not directly comparable (that report showed ambulance and recycling at full cost).</p>
+    <details><summary>See every number in this chart</summary><div id="stack-table"></div></details>
+    <p class="src" id="stack-src"></p>
   </section>
 
-  <section class="card">
-    <h2>Operating spending by year</h2>
-    <p class="take" id="trend-take"></p>
-    <div id="trend-cols"></div>
-    <p class="sub" style="margin-top:10px">2018 (gray) is not directly comparable: that year's report showed ambulance and recycling at full cost. Capital purchases and reserve deposits are counted separately, on <a href="savings.html">Savings &amp; projects</a>.</p>
-    <p class="src" id="trend-src"></p>
-  </section>
-
-  <h2>Explore</h2>
+  <h2>See the details</h2>
   <div class="cards-links">
-    <a href="spending.html">Spending<span>Approved vs. spent, by category and department</span></a>
-    <a href="savings.html">Savings &amp; projects<span>Trust funds, reserves and capital projects</span></a>
-    <a href="sources.html">Sources &amp; method<span>The reports, how to check any number, data notes</span></a>
+    <a href="spending.html">Spending<span>Each category and department: approved vs. spent, every year</span></a>
+    <a href="savings.html">Savings &amp; projects<span>Trust funds, reserves and capital items</span></a>
+    <a href="sources.html">Sources &amp; method<span>The town reports and how to check any number</span></a>
   </div>
 </div></main>
 </body>

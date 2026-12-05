@@ -385,7 +385,7 @@
       <label class="vh" for="rb-from">From</label><select id="rb-from">${opts(r.f)}</select>
       <span>to</span>
       <label class="vh" for="rb-to">To</label><select id="rb-to">${opts(r.t)}</select>
-      <span class="rb-presets">${[["All years", r.lo, r.hi], ["Last 4 years", Math.max(r.lo, r.hi - 3), r.hi], ["Since 2019", Math.max(r.lo, 2019), r.hi]]
+      <span class="rb-presets">${[["Last year to this year", r.hi - 1, r.hi], ["Last 4 years", Math.max(r.lo, r.hi - 3), r.hi], ["All years", r.lo, r.hi]]
         .map(([t, f, to]) => `<button type="button" data-f="${f}" data-t="${to}"${f === r.f && to === r.t ? ' aria-pressed="true"' : ""}>${t}</button>`).join("")}</span></div>`;
     const go = (f, t, changed) => {
       f = +f; t = +t;

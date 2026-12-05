@@ -1,0 +1,20 @@
+# One-time fetch of 2025-2026 minutes for a private review. Temporary; removed after use.
+name: Fetch minutes (one-time)
+on:
+  push:
+    branches: [claude/project-thread-sl17e6]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: python3 .github/minutes-fetch/fetch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minutes
+          path: out/
+          retention-days: 1

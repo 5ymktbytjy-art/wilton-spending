@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spending | Wilton, NH Town Spending</title>
+<meta name="description" content="Approved budget versus actual spending for Wilton, NH, by category and department.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="spending">
+<main><div class="wrap">
+  <h1>Spending: budget vs. what was spent</h1>
+  <p class="lede">Each year voters approve a budget at Town Meeting. These charts compare that approved amount with what the town actually spent.</p>
+
+  <section class="card">
+    <h2>By category</h2>
+    <p class="sub">Blue bars show what was spent; the dark line marks what was approved. Hover a row for exact figures.</p>
+    <div class="controls"><label for="year">Year</label><select id="year"></select></div>
+    <ul class="legend"><li><span class="sw" style="background:var(--s1)"></span>Spent</li><li><span class="sw line" style="background:var(--ink)"></span>Approved budget</li></ul>
+    <div class="chart" id="chart-bva"></div>
+    <div id="bva-2018"></div>
+    <p class="src" id="bva-src"></p>
+  </section>
+
+  <section class="card">
+    <h2>By department, 2019 onward</h2>
+    <p class="sub">Approved budget and actual spending for one department at a time.</p>
+    <div class="controls"><label for="dept">Department</label><select id="dept"></select></div>
+    <ul class="legend"><li><span class="sw line" style="background:var(--s1)"></span>Spent</li><li><span class="sw dash"></span>Approved budget</li></ul>
+    <div class="chart" id="chart-dept"></div>
+    <div class="sub" id="dept-note"></div>
+  </section>
+
+  <section class="card">
+    <h2>Unspent budget by department, 2019 onward combined</h2>
+    <p class="sub">Approved budget minus actual spending, added up across all years shown. Unspent operating money lapses to the town's fund balance at year end. Sewer and water figures are the town's transfer to those funds, not the full cost of running them.</p>
+    <div id="dept-table"></div>
+  </section>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+year,department,budget,actual,note,source
+2019,Police,818976,759618,,2019 report PDF p25-26
+2020,Police,879137,777376,,2020 report PDF p21-22
+2021,Police,919526,903384,,2021 report PDF p22-23
+2022,Police,967786,1013902,,2022 report PDF p25-26
+2023,Police,1057638,880492,,2023 report PDF p24-25
+2024,Police,1006465,954373,,2024 report PDF p23-24
+2025,Police,1107402,1005503,,2025 report PDF p22-23
+2019,Fire,117732,105566,,2019 report PDF p25-26
+2020,Fire,191691,175629,,2020 report PDF p21-22
+2021,Fire,251453,222021,,2021 report PDF p22-23
+2022,Fire,256688,218182,,2022 report PDF p25-26
+2023,Fire,252501,235252,,2023 report PDF p24-25
+2024,Fire,266920,246623,,2024 report PDF p23-24
+2025,Fire,288897,265367,,2025 report PDF p22-23
+2019,Ambulance (town share),181178,181178,,2019 report PDF p25-26
+2020,Ambulance (town share),170131,170131,,2020 report PDF p21-22
+2021,Ambulance (town share),231351,231351,,2021 report PDF p22-23
+2022,Ambulance (town share),337173,337172,,2022 report PDF p25-26
+2023,Ambulance (town share),174619,174620,,2023 report PDF p24-25
+2024,Ambulance (town share),294456,294456,,2024 report PDF p23-24
+2025,Ambulance (town share),331918,331918,,2025 report PDF p22-23
+2019,Dispatch & communications,127020,127039,,2019 report PDF p25-26
+2020,Dispatch & communications,131402,131354,,2020 report PDF p21-22
+2021,Dispatch & communications,137030,123264,,2021 report PDF p22-23
+2022,Dispatch & communications,155751,152418,,2022 report PDF p25-26
+2023,Dispatch & communications,164980,162938,,2023 report PDF p24-25
+2024,Dispatch & communications,172022,171283,,2024 report PDF p23-24
+2025,Dispatch & communications,176933,176518,,2025 report PDF p22-23
+2019,Highway maintenance,489984,512737,,2019 report PDF p25-26
+2020,Highway maintenance,516678,386576,,2020 report PDF p21-22
+2021,Highway maintenance,486267,389466,,2021 report PDF p22-23
+2022,Highway maintenance,576521,499774,,2022 report PDF p25-26
+2023,Highway maintenance,638725,647081,,2023 report PDF p24-25
+2024,Highway maintenance,735356,693913,,2024 report PDF p23-24
+2025,Highway maintenance,772340,813017,,2025 report PDF p22-23
+2019,Road resurfacing,395265,323801,,2019 report PDF p25-26
+2020,Road resurfacing,384265,189712,,2020 report PDF p21-22
+2021,Road resurfacing,380265,354080,,2021 report PDF p22-23
+2022,Road resurfacing,380265,373988,,2022 report PDF p25-26
+2023,Road resurfacing,430265,426297,,2023 report PDF p24-25
+2024,Road resurfacing,480696,496146,,2024 report PDF p23-24
+2025,Road resurfacing,505196,494085,,2025 report PDF p22-23
+2019,Library,289048,289048,,2019 report PDF p25-26
+2020,Library,300783,270705,,2020 report PDF p21-22
+2021,Library,301367,302367,,2021 report PDF p22-23
+2022,Library,328572,328572,,2022 report PDF p25-26
+2023,Library,352315,352315,,2023 report PDF p24-25
+2024,Library,374291,374291,,2024 report PDF p23-24
+2025,Library,361685,361685,,2025 report PDF p22-23
+2019,Recycling center,170069,170069,,2019 report PDF p25-26
+2020,Recycling center,207150,207150,,2020 report PDF p21-22
+2021,Recycling center,221367,169580,,2021 report PDF p22-23
+2022,Recycling center,219961,219960,,2022 report PDF p25-26
+2023,Recycling center,219531,219532,,2023 report PDF p24-25
+2024,Recycling center,228603,228603,,2024 report PDF p23-24
+2025,Recycling center,207580,207580,,2025 report PDF p22-23
+2019,Sewer (town transfer),411284,283113,,2019 report PDF p25-26
+2020,Sewer (town transfer),421644,325335,,2020 report PDF p21-22
+2021,Sewer (town transfer),415650,351900,,2021 report PDF p22-23
+2022,Sewer (town transfer),600500,465055,,2022 report PDF p25-26
+2023,Sewer (town transfer),505362,381985,,2023 report PDF p24-25
+2024,Sewer (town transfer),507676,447117,,2024 report PDF p23-24
+2025,Sewer (town transfer),510895,270436,"2025 report swaps sewer and water between p22 and p25; this uses p25 (likely right per the reconciliation doc). p22 shows $319,814",2025 report PDF p22-23
+2019,Water (town transfer),278407,212303,,2019 report PDF p25-26
+2020,Water (town transfer),288463,316099,,2020 report PDF p21-22
+2021,Water (town transfer),299872,231551,,2021 report PDF p22-23
+2022,Water (town transfer),309524,222880,,2022 report PDF p25-26
+2023,Water (town transfer),299872,236849,,2023 report PDF p24-25
+2024,Water (town transfer),321790,315685,,2024 report PDF p23-24
+2025,Water (town transfer),323781,319814,"2025 report swaps sewer and water between p22 and p25; this uses p25 (likely right per the reconciliation doc). p22 shows $270,436",2025 report PDF p22-23
+2019,Welfare assistance,41196,20215,,2019 report PDF p25-26
+2020,Welfare assistance,40757,23635,Budget left blank in the report; worked out from the welfare total minus the St. Joseph's line,2020 report PDF p21-22
+2021,Welfare assistance,40254,16529,,2021 report PDF p22-23
+2022,Welfare assistance,35700,22154,,2022 report PDF p25-26
+2023,Welfare assistance,45750,21537,,2023 report PDF p24-25
+2024,Welfare assistance,46775,32211,,2024 report PDF p23-24
+2025,Welfare assistance,54742,22172,,2025 report PDF p22-23

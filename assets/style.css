@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --link: #1b64be;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --muted: #c2c2c2;
+  --high: #dc3c3d; --medium: #f18a59; --low: #fbb315;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --link: #6aabf1;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+    --muted: #474747;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--font); }
+a { color: var(--link); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+.draft-banner { background: #fff4d6; color: #3d2e00; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #f2d58a; }
+@media (prefers-color-scheme: dark) { .draft-banner { background: #2e2610; color: #f5e2a8; border-color: #5a4a1a; } }
+
+header.site { background: var(--surface); border-bottom: 1px solid var(--border); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+header.site .brand { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
+nav.main { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+nav.main a { color: var(--ink-2); text-decoration: none; font-size: 15px; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav.main a:hover { color: var(--ink); }
+nav.main a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--s1); font-weight: 600; }
+
+main { padding: 28px 0 48px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 21px; margin: 0 0 6px; }
+h3 { font-size: 17px; margin: 18px 0 6px; }
+.lede { font-size: 18px; max-width: 760px; color: var(--ink); }
+.sub { color: var(--ink-2); font-size: 15px; max-width: 760px; margin: 0 0 14px; }
+section.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin: 20px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 22px 0; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.tile .k { color: var(--ink-2); font-size: 14px; }
+.tile .v { font-size: 30px; font-weight: 700; margin: 2px 0; }
+.tile .n { color: var(--ink-2); font-size: 14px; }
+
+.legend { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .sw.line { height: 3px; border-radius: 2px; vertical-align: 3px; width: 16px; }
+.legend .sw.dash { height: 0; border-top: 2px dashed var(--ink-2); border-radius: 0; vertical-align: 3px; width: 16px; }
+
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink-2); font: 12px var(--font); font-variant-numeric: tabular-nums; }
+.chart .grid line { stroke: var(--grid); }
+.chart .baseline { stroke: var(--axis); }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .label-strong { fill: var(--ink); font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 8px 10px; font-size: 13px; min-width: 160px; z-index: 5; display: none; }
+.tip b { display: block; margin-bottom: 4px; }
+.tip .row { display: flex; justify-content: space-between; gap: 14px; }
+.tip .row span:first-child { color: var(--ink-2); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; }
+select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.src { font-size: 13px; color: var(--ink-2); }
+.src a { white-space: nowrap; }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.badge.High { --c: var(--high); } .badge.Medium { --c: var(--medium); } .badge.Low { --c: var(--low); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+.cards-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.cards-links a { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.cards-links a span { display: block; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.cards-links a:hover { border-color: var(--s1); }
+.note { border-left: 3px solid var(--medium); padding: 2px 0 2px 12px; margin: 10px 0; }
+.load-error { background: #fde8e8; color: #5c1010; padding: 12px 14px; border-radius: 8px; }
+
+footer.site { border-top: 1px solid var(--border); color: var(--ink-2); font-size: 14px; padding: 20px 0 36px; }
+footer.site p { margin: 4px 0; }

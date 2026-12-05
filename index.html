@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | Wilton, NH Town Spending</title>
+<meta name="description" content="Where Wilton, NH's town budget goes, how much is left unspent, and how much is held in reserve, from the town's own annual reports.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="overview">
+<main><div class="wrap">
+  <h1>Where Wilton's town money goes</h1>
+  <p class="lede" id="lede">Loading figures…</p>
+  <div class="tiles">
+    <div class="tile"><div class="k">Operating spending, latest year</div><div class="v" id="t-spent">—</div><div class="n" id="t-spent-n"></div></div>
+    <div class="tile"><div class="k">Budget left unspent, latest year</div><div class="v" id="t-unspent">—</div><div class="n" id="t-unspent-n"></div></div>
+    <div class="tile"><div class="k">Trust &amp; reserve funds</div><div class="v" id="t-trust">—</div><div class="n" id="t-trust-n"></div></div>
+    <div class="tile"><div class="k">Capital spending, latest year</div><div class="v" id="t-cap">—</div><div class="n" id="t-cap-n"></div></div>
+  </div>
+
+  <section class="card">
+    <h2>Operating spending by category, each year</h2>
+    <p class="sub">What the town actually spent on day-to-day operations, from the budget summary in each year's annual report. Capital purchases and reserve deposits are on the <a href="savings.html">Savings &amp; projects</a> page. Hover a segment for details and its source page. 2018 used a different layout (ambulance and recycling shown at full cost), so it is not directly comparable.</p>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--s1)"></span>General government</li>
+      <li><span class="sw" style="background:var(--s2)"></span>Public safety</li>
+      <li><span class="sw" style="background:var(--s3)"></span>Highways &amp; streets</li>
+      <li><span class="sw" style="background:var(--s4)"></span>Sanitation &amp; water</li>
+      <li><span class="sw" style="background:var(--s5)"></span>Culture &amp; recreation</li>
+      <li><span class="sw" style="background:var(--s6)"></span>Welfare, donations &amp; debt</li>
+    </ul>
+    <div class="chart" id="chart-stack"></div>
+    <details><summary>Show as a table</summary><div id="stack-table"></div></details>
+  </section>
+
+  <h2>Explore</h2>
+  <div class="cards-links">
+    <a href="spending.html">Spending<span>Budget vs. actual by category and department</span></a>
+    <a href="savings.html">Savings &amp; projects<span>Trust funds, reserves and capital projects</span></a>
+    <a href="sources.html">Sources &amp; method<span>The reports, how figures were gathered, data notes</span></a>
+  </div>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources &amp; method | Wilton, NH Town Spending</title>
+<meta name="description" content="The town reports, data files and method behind this site.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="sources">
+<main><div class="wrap">
+  <h1>Sources &amp; method</h1>
+  <p class="lede">Every number on this site comes from the Town of Wilton's own <i>Annual Report of the Town Officers</i>. Copies are kept here so each figure can link straight to its page.</p>
+
+  <section class="card">
+    <h2>The reports</h2>
+    <p class="sub">Page numbers on this site are PDF page numbers (the page counter in your PDF viewer), not the numbers printed on the page. Original reports are also available from the <a href="https://www.wiltonnh.gov/" rel="noopener">Town of Wilton website</a> and the <a href="https://scholars.unh.edu/wilton_nh_reports/" rel="noopener">University of New Hampshire town report archive</a>.</p>
+    <div id="report-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>How the numbers were gathered</h2>
+    <ul>
+      <li>Figures were copied from the budget summary pages, trust fund reports and financial statements printed in each annual report, then checked against the report's own totals. Dollars are rounded to the nearest dollar.</li>
+      <li>"Operating spending" is the sum of the six spending categories. It excludes capital purchases and reserve deposits, which are shown separately.</li>
+      <li>"Welfare, donations &amp; debt" combines welfare, donations to outside agencies and fire station debt payments. In 2020 it also holds $197,263 of encumbrances (money carried into 2021) and $69,277 of COVID-19 relief, which is why it jumps that year.</li>
+      <li>Sewer and water lines are the town's appropriation for those departments, which the sewer and water funds are meant to pay back. They are not the full cost of running the systems.</li>
+      <li>Trust fund totals include school trust funds held by the town's trustees.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Data notes</h2>
+    <ul>
+      <li>The 2025 report swaps the sewer and water rows between its expense page (PDF p.22) and revenue page (p.25). This site uses p.25 (sewer $270,436, water $319,814), which looks right because water's figure matches its usual level. Category totals are not affected.</li>
+      <li>The 2020 welfare budget is blank in the report; $40,757 is worked out from the category total.</li>
+      <li>The 2025 report's printed total operating spending ($6,488,505) is $66,054 higher than the sum of its category lines, the same amount as debt service. This site uses the sum of the category lines.</li>
+      <li>The 2018 report is laid out differently and was only partly checked.</li>
+      <li>The reports list budget lines, not individual salaries, so this site does not show pay for individual employees.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="data">
+    <h2>Download the data</h2>
+    <p class="sub">The same figures used on this site, as spreadsheet-friendly CSV files. Each row names its source page.</p>
+    <ul>
+      <li><a href="data/categories.csv">categories.csv</a>: budget and actual by spending category, 2018 onward</li>
+      <li><a href="data/departments.csv">departments.csv</a>: budget and actual for selected departments, 2019 onward</li>
+      <li><a href="data/capital.csv">capital.csv</a>: capital budget vs. spent</li>
+      <li><a href="data/trust.csv">trust.csv</a>: trust and reserve fund totals by year end</li>
+      <li><a href="data/reserves.csv">reserves.csv</a>: largest reserve and trust funds</li>
+    </ul>
+  </section>
+</div></main>
+</body>
+</html>

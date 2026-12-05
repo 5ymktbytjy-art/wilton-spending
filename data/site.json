@@ -1,0 +1,17 @@
+{
+  "siteTitle": "Wilton, NH Town Spending",
+  "lastUpdated": "December 2026",
+  "latestYear": 2025,
+  "compareYear": 2019,
+  "contact": "",
+  "reports": {
+    "2025": "reports/wilton-annual-report-2025.pdf",
+    "2024": "reports/wilton-annual-report-2024.pdf",
+    "2023": "reports/wilton-annual-report-2023.pdf",
+    "2022": "reports/wilton-annual-report-2022.pdf",
+    "2021": "reports/wilton-annual-report-2021.pdf",
+    "2020": "reports/wilton-annual-report-2020.pdf",
+    "2019": "reports/wilton-annual-report-2019.pdf",
+    "2018": "reports/wilton-annual-report-2018.pdf"
+  }
+}

@@ -156,3 +156,4 @@ section.card > h2 + .take { margin-top: 8px; }
 details { margin: 12px 0 4px; }
 details summary { cursor: pointer; color: var(--link); font-size: 15px; }
 details[open] summary { margin-bottom: 8px; }
+.btn { display: inline-block; background: var(--s1); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; margin-bottom: 8px; }

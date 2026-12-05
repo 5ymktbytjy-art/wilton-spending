@@ -93,8 +93,10 @@
     document.body.prepend(banner, header);
     const footer = document.createElement("footer");
     footer.className = "site";
-    footer.innerHTML = `<div class="wrap"><p>Data last updated: ${esc(site.lastUpdated)}. Covers the town's annual reports for 2018 to ${site.latestYear}.</p><p>Not affiliated with the Town of Wilton. Found a mistake? See <a href="about.html#corrections">corrections</a>. Data files: <a href="sources.html#data">download</a>.</p></div>`;
+    footer.innerHTML = `<div class="wrap"><p>Data last updated: ${esc(site.lastUpdated)}. Covers the town's annual reports for 2018 to ${site.latestYear}.</p><p>Not affiliated with the Town of Wilton. Found a mistake? ${site.correctionsForm ? `<a href="${esc(site.correctionsForm)}" target="_blank" rel="noopener">Report a correction anonymously</a>` : `See <a href="about.html#corrections">corrections</a>`}. Data files: <a href="sources.html#data">download</a>.</p></div>`;
     document.body.append(footer);
+    const cl = document.getElementById("contact-line");
+    if (cl && site.correctionsForm) cl.innerHTML = `<a class="btn" href="${esc(site.correctionsForm)}" target="_blank" rel="noopener">Report a correction</a><br><span class="sub">The form is anonymous: it does not ask for your name or email, and it does not record who sends it. You can leave contact details if you'd like a reply.</span>`;
   }
 
   // ---------- SVG helpers (color chart on the home page) ----------

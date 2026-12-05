@@ -12,7 +12,6 @@
     ["about.html", "About"],
   ];
   const CATS = ["General government", "Public safety", "Highways & streets", "Sanitation & water", "Culture & recreation", "Welfare, donations & debt"];
-  const SVGNS = "http://www.w3.org/2000/svg";
 
   // ---------- formatting ----------
   const usd = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
@@ -98,159 +97,68 @@
     document.body.append(footer);
   }
 
-  // ---------- chart helpers ----------
-  function svg(el, w, h) {
-    el.innerHTML = "";
-    const s = document.createElementNS(SVGNS, "svg");
-    s.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    s.setAttribute("role", "img");
-    el.append(s);
-    const tip = document.createElement("div"); tip.className = "tip"; el.append(tip);
-    return { s, tip };
-  }
-  function n(parent, tag, attrs, text) {
-    const e = document.createElementNS(SVGNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text != null) e.textContent = text;
-    parent.append(e); return e;
-  }
-  function showTip(el, tip, ev, title, rows) {
-    tip.innerHTML = `<b>${esc(title)}</b>` + rows.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("");
-    tip.style.display = "block";
-    const r = el.getBoundingClientRect();
-    let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
-    if (x + tip.offsetWidth > r.width) x = ev.clientX - r.left - tip.offsetWidth - 14;
-    tip.style.left = Math.max(0, x) + "px"; tip.style.top = y + "px";
-  }
-  const hideTip = (tip) => () => { tip.style.display = "none"; };
-  const niceMax = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((c) => m <= c)) * p; };
-  function yGrid(g, max, x0, x1, y) {
-    const lead = max / Math.pow(10, Math.floor(Math.log10(max)));
-    const steps = { 1.5: 3, 3: 3, 6: 3, 2.5: 5, 5: 5, 10: 5 }[lead] || 4;
-    const gg = n(g, "g", { class: "grid" });
-    for (let i = 0; i <= steps; i++) {
-      const v = (max / steps) * i, yy = y(v);
-      if (i > 0) n(gg, "line", { x1: x0, x2: x1, y1: yy, y2: yy });
-      n(g, "text", { x: x0 - 8, y: yy + 4, "text-anchor": "end" }, tick(v));
-    }
-    n(g, "line", { class: "baseline", x1: x0, x2: x1, y1: y(0), y2: y(0) });
-  }
-  // rounded-top bar path anchored to the baseline
-  function barPath(x, y, w, h, r = 4) {
-    r = Math.min(r, w / 2, h);
-    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  // ---------- simple HTML charts (values always printed, no hovering needed) ----------
+  const fill = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+  const W = (v, max) => Math.max(0.5, (v / max) * 100).toFixed(2) + "%";
+
+  // Horizontal bars: rows [{label, value, note, cls}]
+  function hbars(rows, opts = {}) {
+    const max = opts.max || Math.max(...rows.map((r) => r.value));
+    return `<div class="hbars">${rows.map((r) => `
+      <div class="hb">
+        <div class="hb-l">${esc(r.label)}</div>
+        <div class="hb-t"><span class="hb-b ${r.cls || ""}" style="width:${W(r.value, max)}"></span></div>
+        <div class="hb-v"><b>${opts.fmt ? opts.fmt(r.value) : short(r.value)}</b>${r.note ? `<span>${r.note}</span>` : ""}</div>
+      </div>`).join("")}</div>`;
   }
 
-  // Stacked columns: spending by category per year
-  function stackedChart(el, data, site) {
-    const years = [...new Set(data.map((r) => +r.year))].sort();
-    const W = 760, H = 340, m = { l: 56, r: 10, t: 10, b: 28 };
-    const totals = years.map((y) => data.filter((r) => +r.year === y).reduce((s, r) => s + +r.actual, 0));
-    const max = niceMax(Math.max(...totals));
-    const { s, tip } = svg(el, W, H);
-    s.setAttribute("aria-label", "Stacked columns of actual operating spending by category for each year");
-    const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
-    yGrid(s, max, m.l, W - m.r, y);
-    const band = (W - m.l - m.r) / years.length, bw = Math.min(56, band * 0.6);
-    years.forEach((yr, i) => {
-      const x = m.l + band * i + (band - bw) / 2;
-      let acc = 0;
-      CATS.forEach((c, ci) => {
-        const r = data.find((d) => +d.year === yr && d.category === c); if (!r) return;
-        const v = +r.actual, y0 = y(acc), y1 = y(acc + v);
-        const top = ci === CATS.length - 1;
-        const hgt = Math.max(0, y0 - y1 - (ci > 0 ? 2 : 0));
-        const p = top ? n(s, "path", { d: barPath(x, y1, bw, hgt), fill: `var(--s${ci + 1})` })
-                      : n(s, "rect", { x, y: y1, width: bw, height: hgt, fill: `var(--s${ci + 1})` });
-        p.addEventListener("pointermove", (ev) => showTip(el, tip, ev, `${c}, ${yr}`, [["Spent", usd(v)], ["Approved", usd(+r.budget)], ["Share of year", pct(v / totals[i])], ["Source", r.source]]));
-        p.addEventListener("pointerleave", hideTip(tip));
-        acc += v;
-      });
-      n(s, "text", { x: x + bw / 2, y: y(totals[i]) - 6, "text-anchor": "middle", class: i === years.length - 1 ? "label-strong" : "" }, short(totals[i]));
-      n(s, "text", { x: x + bw / 2, y: H - m.b + 18, "text-anchor": "middle" }, yr);
-    });
-  }
-
-  // Horizontal bars: spent vs approved for one year
-  function bvaChart(el, rows) {
-    const W = 760, rowH = 46, m = { l: 180, r: 120, t: 6, b: 6 }, H = m.t + m.b + rows.length * rowH;
-    const max = niceMax(Math.max(...rows.flatMap((r) => [r.b, r.a])));
-    const { s, tip } = svg(el, W, H);
-    s.setAttribute("aria-label", "Approved budget and actual spending by category");
-    const x = (v) => m.l + (v / max) * (W - m.l - m.r);
-    rows.forEach((r, i) => {
-      const y0 = m.t + i * rowH + 10, bh = 20;
-      n(s, "text", { x: m.l - 10, y: y0 + 14, "text-anchor": "end", class: "label-strong" }, r.c);
-      n(s, "rect", { x: m.l, y: y0, width: W - m.l - m.r, height: bh, fill: "var(--grid)", opacity: 0.35, rx: 4 });
-      n(s, "rect", { x: m.l, y: y0, width: Math.max(1, x(r.a) - m.l), height: bh, fill: "var(--s1)", rx: 4 });
-      n(s, "line", { x1: x(r.b), x2: x(r.b), y1: y0 - 5, y2: y0 + bh + 5, stroke: "var(--ink)", "stroke-width": 2.5 });
+  // Approved vs spent pairs: rows [{label, b, a}]
+  function pairs(rows) {
+    const max = Math.max(...rows.flatMap((r) => [r.b, r.a]));
+    return `<div class="pairs">${rows.map((r) => {
       const diff = r.b - r.a;
-      n(s, "text", { x: W - m.r + 10, y: y0 + 14 }, diff >= 0 ? `${short(diff)} unspent` : `${short(-diff)} over`);
-      const hit = n(s, "rect", { class: "hit", x: 0, y: y0 - 8, width: W, height: rowH });
-      hit.addEventListener("pointermove", (ev) => showTip(el, tip, ev, r.c, [["Approved", usd(r.b)], ["Spent", usd(r.a)], [diff >= 0 ? "Unspent" : "Over budget", usd(Math.abs(diff))], ["Source", r.src]]));
-      hit.addEventListener("pointerleave", hideTip(tip));
-    });
+      const verdict = diff >= 0
+        ? `<span class="tag under">${short(diff)} left unspent</span>`
+        : `<span class="tag over">${short(-diff)} more than approved</span>`;
+      return `<div class="pr">
+        <div class="pr-l">${esc(r.label)}</div>
+        <div class="pr-bars">
+          <div class="pr-row"><span class="pr-k">Approved</span><span class="pr-t"><span class="hb-b muted" style="width:${W(r.b, max)}"></span></span><span class="pr-v">${short(r.b)}</span></div>
+          <div class="pr-row"><span class="pr-k">Spent</span><span class="pr-t"><span class="hb-b" style="width:${W(r.a, max)}"></span></span><span class="pr-v"><b>${short(r.a)}</b></span></div>
+        </div>
+        <div class="pr-x">${verdict}<span class="pr-pct">${pct(r.a / r.b)} of budget spent</span></div>
+      </div>`;
+    }).join("")}</div>`;
   }
 
-  // Line chart with crosshair tooltip. series: [{name, color, dashed, pts:[{x,y,src}]}]
-  function lineChart(el, series, label) {
-    const W = 760, H = 280, m = { l: 60, r: 16, t: 14, b: 28 };
-    const xs = [...new Set(series.flatMap((s) => s.pts.map((p) => p.x)))].sort();
-    const max = niceMax(Math.max(...series.flatMap((s) => s.pts.map((p) => p.y))));
-    const { s, tip } = svg(el, W, H);
-    s.setAttribute("aria-label", label);
-    const x = (v) => m.l + (xs.length === 1 ? 0 : ((v - xs[0]) / (xs[xs.length - 1] - xs[0])) * (W - m.l - m.r - 20)) + 10;
-    const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
-    yGrid(s, max, m.l, W - m.r, y);
-    xs.forEach((v) => n(s, "text", { x: x(v), y: H - m.b + 18, "text-anchor": "middle" }, v));
-    const cross = n(s, "line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
-    series.forEach((sr) => {
-      n(s, "path", { d: sr.pts.map((p, i) => (i ? "L" : "M") + x(p.x) + "," + y(p.y)).join(""), fill: "none", stroke: sr.color, "stroke-width": 2, "stroke-dasharray": sr.dashed ? "5 4" : "", "stroke-linejoin": "round" });
-      if (!sr.dashed) sr.pts.forEach((p) => n(s, "circle", { cx: x(p.x), cy: y(p.y), r: 4, fill: sr.color, stroke: "var(--surface)", "stroke-width": 2 }));
-    });
-    const last = series[0].pts[series[0].pts.length - 1];
-    n(s, "text", { x: x(last.x), y: y(last.y) - 10, "text-anchor": "end", class: "label-strong" }, short(last.y));
-    const hit = n(s, "rect", { class: "hit", x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b });
-    hit.addEventListener("pointermove", (ev) => {
-      const pt = s.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-      const lx = pt.matrixTransform(s.getScreenCTM().inverse()).x;
-      const xv = xs.reduce((a, b) => (Math.abs(x(b) - lx) < Math.abs(x(a) - lx) ? b : a));
-      cross.setAttribute("x1", x(xv)); cross.setAttribute("x2", x(xv)); cross.setAttribute("visibility", "visible");
-      const rows = series.map((sr) => { const p = sr.pts.find((q) => q.x === xv); return [sr.name, p ? usd(p.y) : "n/a"]; });
-      const src = series[0].pts.find((q) => q.x === xv);
-      if (src && src.src) rows.push(["Source", src.src]);
-      showTip(el, tip, ev, String(xv), rows);
-    });
-    hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+  // Vertical columns with the value printed on top: cols [{label, value, dim}]
+  function columns(cols) {
+    const max = Math.max(...cols.map((c) => c.value));
+    return `<div class="cols">${cols.map((c, i) => `
+      <div class="col${c.dim ? " dim" : ""}${i === cols.length - 1 ? " last" : ""}">
+        <div class="col-v">${short(c.value)}</div>
+        <div class="col-t"><span style="height:${Math.max(2, Math.round((c.value / max) * 200))}px"></span></div>
+        <div class="col-l">${esc(c.label)}</div>
+      </div>`).join("")}</div>` +
+      `<div class="cols-alt">${hbars(cols.map((c) => ({ label: c.label, value: c.value, cls: c.dim ? "muted" : "" })))}</div>`;
   }
 
-  // Paired columns: approved vs spent per year
-  function pairedChart(el, rows) {
-    const W = 760, H = 280, m = { l: 60, r: 10, t: 10, b: 28 };
-    const max = niceMax(Math.max(...rows.flatMap((r) => [r.b, r.a])));
-    const { s, tip } = svg(el, W, H);
-    s.setAttribute("aria-label", "Capital spending approved versus spent by year");
-    const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
-    yGrid(s, max, m.l, W - m.r, y);
-    const band = (W - m.l - m.r) / rows.length, bw = Math.min(26, band * 0.3);
-    rows.forEach((r, i) => {
-      const cx = m.l + band * i + band / 2;
-      n(s, "path", { d: barPath(cx - bw - 1, y(r.b), bw, y(0) - y(r.b)), fill: "var(--muted)" });
-      n(s, "path", { d: barPath(cx + 1, y(r.a), bw, y(0) - y(r.a)), fill: "var(--s1)" });
-      n(s, "text", { x: cx, y: H - m.b + 18, "text-anchor": "middle" }, r.y);
-      const hit = n(s, "rect", { class: "hit", x: cx - band / 2, y: m.t, width: band, height: H - m.t - m.b });
-      hit.addEventListener("pointermove", (ev) => showTip(el, tip, ev, String(r.y), [["Approved", usd(r.b)], ["Spent", usd(r.a)], ["Not spent", usd(r.b - r.a)], ["Source", r.src]]));
-      hit.addEventListener("pointerleave", hideTip(tip));
-    });
+  function tableHTML(head, rows, numCols, raw) {
+    const cell = (v) => (raw ? v : esc(v));
+    return `<div class="tw"><table><thead><tr>${head.map((h, i) => `<th${numCols[i] ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v, i) => `<td${numCols[i] ? ' class="num"' : ""}>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
 
-  // ---------- derived numbers ----------
   function yearTotals(categories) {
     const t = {};
     categories.forEach((r) => { const y = +r.year; t[y] = t[y] || { budget: 0, actual: 0 }; t[y].budget += +r.budget; t[y].actual += +r.actual; });
     return t;
   }
-  const fill = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+  const centsOf = (part, whole) => Math.round((part / whole) * 100);
+  const yearSelect = (id, years, onChange, start) => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = years.map((y) => `<option${+y === +start ? " selected" : ""}>${y}</option>`).join("");
+    sel.addEventListener("change", () => onChange(sel.value)); onChange(sel.value);
+  };
 
   // ---------- pages ----------
   const pages = {
@@ -261,46 +169,65 @@
       const tYears = Object.keys(trust).map(Number).sort();
       const t0 = tYears[0], t1 = tYears[tYears.length - 1];
       const unspent = t[L].budget - t[L].actual;
-      fill("lede", `In ${L} the town spent <b>${short(t[L].actual)}</b> on day-to-day operations, <b>${pct(t[L].actual / t[C].actual - 1)}</b> more than in ${C}, and left <b>${short(unspent)}</b> of its operating budget unspent. Money held in trust and capital reserve funds reached <b>${short(trust[t1])}</b> at the end of ${t1}, about <b>${(trust[t1] / trust[t0]).toFixed(1)} times</b> what it was at the end of ${t0}.`);
       const tsrc = (y) => cite((d.trust.find((r) => +r.year_end === y) || {}).source || "", site);
-      fill("lede-src", `Sources: ${L} spending and budget: ${catSrc(d, L)}. ${C} spending: ${catSrc(d, C)}. Trust funds: end of ${t1}: ${tsrc(t1)}; end of ${t0}: ${tsrc(t0)}.`);
+      fill("lede", `In ${L} the town spent <b>${short(t[L].actual)}</b> on day-to-day operations, <b>${pct(t[L].actual / t[C].actual - 1)}</b> more than in ${C}, and left <b>${short(unspent)}</b> of its operating budget unspent. Money held in trust and capital reserve funds reached <b>${short(trust[t1])}</b> at the end of ${t1}, about <b>${(trust[t1] / trust[t0]).toFixed(1)} times</b> what it was at the end of ${t0}.`);
       fill("t-spent", short(t[L].actual)); fill("t-spent-n", `vs ${short(t[C].actual)} in ${C}` + srcLine(`${catSrc(d, L)}; ${catSrc(d, C)}`));
       fill("t-unspent", short(unspent)); fill("t-unspent-n", `of a ${short(t[L].budget)} operating budget (${pct(unspent / t[L].budget)})` + srcLine(catSrc(d, L)));
       fill("t-trust", short(trust[t1])); fill("t-trust-n", `up from ${short(trust[t0])} at end of ${t0}` + srcLine(`${tsrc(t1)}; ${tsrc(t0)}`));
       const cap = d.capital.find((r) => +r.year === L);
       if (cap) { fill("t-cap", short(+cap.actual)); fill("t-cap-n", `of ${short(+cap.budget)} approved for ${L}` + srcLine(cite(cap.source, site))); }
-      stackedChart(document.getElementById("chart-stack"), d.categories, site);
+
+      // Where each year's money went
+      const years = Object.keys(t).sort().reverse();
+      yearSelect("share-year", years, (y) => {
+        const rows = CATS.map((c) => d.categories.find((r) => r.year === y && r.category === c)).filter(Boolean)
+          .map((r) => ({ label: r.category, value: +r.actual })).sort((a, b) => b.value - a.value);
+        const tot = t[y].actual, top = rows[0];
+        fill("share-take", `In ${y}, <b>${esc(top.label.toLowerCase())}</b> was the largest cost: <b>${short(top.value)}</b>, or about <b>${centsOf(top.value, tot)}¢ of every operating dollar</b>.`);
+        fill("share-bars", hbars(rows.map((r) => ({ ...r, note: `${centsOf(r.value, tot)}¢ of each $1` }))));
+        fill("share-total", `Total operating spending in ${y}: <b>${usd(tot)}</b>`);
+        fill("share-src", srcLine(catSrc(d, y)));
+      }, L);
+
+      // Total by year
       const ys = Object.keys(t).sort();
-      fill("stack-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${y}: ${catSrc(d, y).replace(/^\d{4} Town Report, /, "").replace(/; \d{4} Town Report, /g, ", ")}</span>`).join(" · "));
-      fill("stack-table", tableHTML(["Year", ...CATS, "Total", "Source"], ys.map((y) => [y, ...CATS.map((c) => { const r = d.categories.find((q) => q.year === y && q.category === c); return r ? usd(+r.actual) : ""; }), usd(t[y].actual), `<span class="src">${catSrc(d, y)}</span>`]), [false, ...CATS.map(() => true), true, false], true));
+      fill("trend-take", `Operating spending went from <b>${short(t[C].actual)}</b> in ${C} to <b>${short(t[L].actual)}</b> in ${L}, an increase of <b>${short(t[L].actual - t[C].actual)}</b> (${pct(t[L].actual / t[C].actual - 1)}).`);
+      fill("trend-cols", columns(ys.map((y) => ({ label: y, value: t[y].actual, dim: y === "2018" }))));
+      fill("trend-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${y}: ${catSrc(d, y).replace(/^\d{4} Town Report, /, "")}</span>`).join(" · "));
     },
 
     spending(d) {
-      const { site } = d;
-      const years = [...new Set(d.categories.map((r) => r.year))].sort().reverse();
-      const sel = document.getElementById("year");
-      sel.innerHTML = years.map((y) => `<option>${y}</option>`).join("");
-      const drawYear = () => {
-        const y = sel.value;
-        const rows = CATS.map((c) => d.categories.find((r) => r.year === y && r.category === c)).filter(Boolean).map((r) => ({ c: r.category, b: +r.budget, a: +r.actual, src: r.source }));
-        bvaChart(document.getElementById("chart-bva"), rows);
-        const src = [...new Set(rows.map((r) => r.src))].join("; ");
-        fill("bva-src", "Source: " + cite(src, site));
-        fill("bva-2018", y === "2018" ? '<p class="note">The 2018 report is laid out differently from later years (ambulance and recycling were shown at full cost), so 2018 is not directly comparable.</p>' : "");
-      };
-      sel.addEventListener("change", drawYear); drawYear();
+      const { site } = d, L = site.latestYear;
+      const t = yearTotals(d.categories);
+      const years = Object.keys(t).sort().reverse();
+      yearSelect("year", years, (y) => {
+        const rows = CATS.map((c) => d.categories.find((r) => r.year === y && r.category === c)).filter(Boolean).map((r) => ({ label: r.category, b: +r.budget, a: +r.actual }));
+        const over = rows.filter((r) => r.a > r.b).map((r) => r.label.toLowerCase());
+        fill("cat-take", `In ${y} the town spent <b>${short(t[y].actual)}</b> of the <b>${short(t[y].budget)}</b> approved (${pct(t[y].actual / t[y].budget)}).` + (over.length ? ` ${over.length === 1 ? "One category" : over.length + " categories"} spent more than approved: ${esc(over.join(", "))}.` : " No category spent more than approved."));
+        fill("cat-pairs", pairs(rows));
+        fill("cat-note", y === "2018" ? '<p class="note">The 2018 report is laid out differently from later years (ambulance and recycling were shown at full cost), so 2018 is not directly comparable.</p>' : "");
+        fill("cat-src", srcLine(catSrc(d, y)));
+      }, L);
+
+      const dYears = [...new Set(d.departments.map((r) => r.year))].sort().reverse();
+      yearSelect("dyear", dYears, (y) => {
+        const rows = d.departments.filter((r) => r.year === y).map((r) => ({ label: r.department, b: +r.budget, a: +r.actual })).sort((p, q) => q.a - p.a);
+        fill("dept-take", `The largest department in ${y} was <b>${esc(rows[0].label)}</b>, which spent <b>${short(rows[0].a)}</b>.`);
+        fill("dept-pairs", pairs(rows));
+        const notes = d.departments.filter((r) => r.year === y && r.note).map((r) => `<li><b>${esc(r.department)}:</b> ${esc(r.note)}</li>`).join("");
+        fill("dept-note", notes ? `<ul class="sub">${notes}</ul>` : "");
+        fill("dept-src", srcLine(cite((d.departments.find((r) => r.year === y) || {}).source || "", site)));
+      }, L);
 
       const depts = [...new Set(d.departments.map((r) => r.department))];
       const ds = document.getElementById("dept");
       ds.innerHTML = depts.map((x) => `<option>${esc(x)}</option>`).join("");
       const drawDept = () => {
         const rows = d.departments.filter((r) => r.department === ds.value).sort((a, b) => a.year - b.year);
-        lineChart(document.getElementById("chart-dept"), [
-          { name: "Spent", color: "var(--s1)", pts: rows.map((r) => ({ x: +r.year, y: +r.actual, src: r.source })) },
-          { name: "Approved", color: "var(--ink-2)", dashed: true, pts: rows.map((r) => ({ x: +r.year, y: +r.budget })) },
-        ], `Approved budget and actual spending for ${ds.value}`);
-        const notes = rows.filter((r) => r.note).map((r) => `<li><b>${r.year}:</b> ${esc(r.note)}</li>`).join("");
-        fill("dept-note", (notes ? `<ul>${notes}</ul>` : "") + `<p class="src">Sources: ${rows.map((r) => cite(r.source, site)).join("; ")}</p>`);
+        const f = rows[0], l = rows[rows.length - 1];
+        fill("hist-take", `${esc(ds.value)} spent <b>${short(+f.actual)}</b> in ${f.year} and <b>${short(+l.actual)}</b> in ${l.year} (${(+l.actual >= +f.actual ? "+" : "") + pct(+l.actual / +f.actual - 1)}).`);
+        fill("hist-pairs", pairs(rows.map((r) => ({ label: r.year, b: +r.budget, a: +r.actual }))));
+        fill("hist-src", srcLine(rows.map((r) => cite(r.source, site)).join("; ")));
       };
       ds.addEventListener("change", drawDept); drawDept();
 
@@ -309,49 +236,51 @@
         const b = rs.reduce((s, r) => s + +r.budget, 0), a = rs.reduce((s, r) => s + +r.actual, 0);
         return { x, b, a, u: b - a };
       }).sort((p, q) => q.u - p.u);
-      fill("dept-table-src", "Sources, each year's budget summary: " + [...new Set(d.departments.map((r) => r.year))].sort().map((y) => `<span class="nw">${y}: ${cite((d.departments.find((r) => r.year === y) || {}).source || "", site)}</span>`).join(" · "));
-      fill("dept-table", tableHTML(["Department", "Approved", "Spent", "Unspent", "Share unspent"], tot.map((r) => [r.x, usd(r.b), usd(r.a), usd(r.u), pct(r.u / r.b)]), [false, true, true, true, true]));
+      const first = dYears[dYears.length - 1], last = dYears[0];
+      fill("dept-table", tableHTML(["Department", "Approved", "Spent", "Left unspent", "Share unspent"], tot.map((r) => [esc(r.x), usd(r.b), usd(r.a), usd(r.u), pct(r.u / r.b)]), [false, true, true, true, true], true));
+      fill("dept-table-h", `Unspent budget by department, ${first}–${last} combined`);
+      fill("dept-table-src", "Sources, each year's budget summary: " + [...dYears].reverse().map((y) => `<span class="nw">${cite((d.departments.find((r) => r.year === y) || {}).source || "", site)}</span>`).join(" · "));
     },
 
     savings(d) {
       const { site } = d;
-      lineChart(document.getElementById("chart-trust"), [{ name: "Balance", color: "var(--s1)", pts: d.trust.map((r) => ({ x: +r.year_end, y: +r.balance, src: r.source })) }], "Trust and capital reserve fund balances at year end");
-      fill("trust-src", "Sources: " + d.trust.map((r) => `${r.year_end}: ${cite(r.source, site)}`).join("; "));
-      fill("reserve-table", tableHTML(["Fund", "Balance, end of " + site.latestYear, "Source"],
-        d.reserves.map((r) => [esc(r.fund), usd(+r.balance_2025), `<span class="src">${cite(r.source, site)}</span>`]), [false, true, false], true));
-      const cap = d.capital.map((r) => ({ y: +r.year, b: +r.budget, a: +r.actual, src: r.source }));
-      pairedChart(document.getElementById("chart-cap"), cap);
-      fill("cap-src", "Sources: " + cap.map((r) => `<span class="nw">${r.y}: ${cite(r.src, site).replace(/^\d{4} Town Report, /, "")}</span>`).join(" · "));
-      fill("cap-table", tableHTML(["Year", "Approved", "Spent", "Not spent", "Source"], cap.map((r) => [r.y, usd(r.b), usd(r.a), usd(r.b - r.a), `<span class="src">${cite(r.src, site)}</span>`]), [false, true, true, true, false], true));
+      const tr = d.trust.map((r) => ({ y: +r.year_end, v: +r.balance, src: r.source }));
+      const f = tr[0], l = tr[tr.length - 1];
+      fill("trust-take", `Trust and capital reserve funds grew from <b>${short(f.v)}</b> at the end of ${f.y} to <b>${short(l.v)}</b> at the end of ${l.y}, an increase of <b>${short(l.v - f.v)}</b>.`);
+      fill("trust-cols", columns(tr.map((r) => ({ label: String(r.y), value: r.v }))));
+      fill("trust-src", "Sources: " + tr.map((r) => `<span class="nw">end of ${r.y}: ${cite(r.src, site)}</span>`).join(" · "));
+
+      const res = d.reserves.map((r) => ({ label: r.fund, value: +r.balance_2025, src: r.source }));
+      const resTot = res.reduce((s, r) => s + r.value, 0);
+      fill("res-take", `These ${res.length} funds held <b>${short(resTot)}</b> at the end of ${site.latestYear}, about ${pct(resTot / l.v)} of all trust and reserve money.`);
+      fill("res-bars", hbars(res, { fmt: usd }));
+      fill("res-src", srcLine([...new Set(res.map((r) => r.src))].map((s) => cite(s, site)).join("; ")));
+
+      const cap = d.capital.map((r) => ({ label: r.year, b: +r.budget, a: +r.actual, src: r.source }));
+      const cb = cap.reduce((s, r) => s + r.b, 0), ca = cap.reduce((s, r) => s + r.a, 0);
+      fill("cap-take", `From ${cap[0].label} to ${cap[cap.length - 1].label}, voters approved <b>${short(cb)}</b> for capital items and <b>${short(ca)}</b> was spent (${pct(ca / cb)}).`);
+      fill("cap-pairs", pairs([...cap].reverse()));
+      fill("cap-src", "Sources: " + cap.map((r) => `<span class="nw">${cite(r.src, site)}</span>`).join(" · "));
     },
 
     sources(d) {
       const ys = Object.keys(d.site.reports).sort().reverse();
-      fill("report-list", tableHTML(["Fiscal year", "Report", "Budget summary pages"],
-        ys.map((y) => {
-          const r = d.categories.filter((q) => q.year === y).map((q) => q.source);
-          return [y, `<a href="${d.site.reports[y]}" target="_blank" rel="noopener">Annual Report of the Town Officers, ${y} (PDF)</a>`, `<span class="src">${cite([...new Set(r)].join("; "), d.site)}</span>`];
-        }), [false, false, false], true));
+      fill("report-list", tableHTML(["Fiscal year", "Report", "Pages used for spending figures"],
+        ys.map((y) => [y, `<a href="${d.site.reports[y]}" target="_blank" rel="noopener">Annual Report of the Town Officers, ${y} (PDF)</a>`, `<span class="src">${catSrc(d, y)}</span>`]), [false, false, false], true));
     },
     about() {},
   };
 
-  function tableHTML(head, rows, numCols, raw) {
-    const cell = (v) => (raw ? v : esc(v));
-    return `<div class="tw"><table><thead><tr>${head.map((h, i) => `<th${numCols[i] ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v, i) => `<td${numCols[i] ? ' class="num"' : ""}>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  }
-
   // ---------- boot ----------
   load().then((d) => {
     layout(d.site);
-    const page = document.body.dataset.page;
-    (pages[page] || (() => {}))(d);
+    (pages[document.body.dataset.page] || (() => {}))(d);
   }).catch((err) => {
     console.error(err);
     const m = document.querySelector("main .wrap") || document.body;
     const box = document.createElement("p");
     box.className = "load-error";
-    box.innerHTML = "The data files could not be loaded. If you opened this file directly from your computer, browsers block that; view the published website instead, or see PUBLISHING-GUIDE.md for how to preview locally.";
+    box.textContent = "The data files could not be loaded. If you opened this file directly from your computer, browsers block that; view the published website instead, or see PUBLISHING-GUIDE.md for how to preview locally.";
     m.prepend(box);
   });
 })();

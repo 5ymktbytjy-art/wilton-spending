@@ -61,14 +61,14 @@ year,department,budget,actual,note,source
 2022,Sewer (town transfer),600500,465055,,2022 report PDF p25-26
 2023,Sewer (town transfer),505362,381985,,2023 report PDF p24-25
 2024,Sewer (town transfer),507676,447117,,2024 report PDF p23-24
-2025,Sewer (town transfer),510895,270436,"2025 report swaps sewer and water between p22 and p25; this uses p25 (likely right per the reconciliation doc). p22 shows $319,814",2025 report PDF p22-23
+2025,Sewer (town transfer),510895,270436,"The 2025 report lists sewer and water the opposite way on p.22 and p.25. This site uses p.25, where water matches its usual level. p.22 shows $319,814 for sewer.",2025 report PDF p22-23
 2019,Water (town transfer),278407,212303,,2019 report PDF p25-26
 2020,Water (town transfer),288463,316099,,2020 report PDF p21-22
 2021,Water (town transfer),299872,231551,,2021 report PDF p22-23
 2022,Water (town transfer),309524,222880,,2022 report PDF p25-26
 2023,Water (town transfer),299872,236849,,2023 report PDF p24-25
 2024,Water (town transfer),321790,315685,,2024 report PDF p23-24
-2025,Water (town transfer),323781,319814,"2025 report swaps sewer and water between p22 and p25; this uses p25 (likely right per the reconciliation doc). p22 shows $270,436",2025 report PDF p22-23
+2025,Water (town transfer),323781,319814,"The 2025 report lists sewer and water the opposite way on p.22 and p.25. This site uses p.25. p.22 shows $270,436 for water.",2025 report PDF p22-23
 2019,Welfare assistance,41196,20215,,2019 report PDF p25-26
 2020,Welfare assistance,40757,23635,Budget left blank in the report; worked out from the welfare total minus the St. Joseph's line,2020 report PDF p21-22
 2021,Welfare assistance,40254,16529,,2021 report PDF p22-23

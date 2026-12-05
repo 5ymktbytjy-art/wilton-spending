@@ -10,31 +10,39 @@
 </head>
 <body data-page="spending">
 <main><div class="wrap">
-  <h1>Spending: budget vs. what was spent</h1>
-  <p class="lede">Each year voters approve a budget at Town Meeting. These charts compare that approved amount with what the town actually spent.</p>
+  <h1>Approved budget vs. what was spent</h1>
+  <p class="lede">Each year voters approve a budget at Town Meeting. Each row below shows that approved amount next to what the town actually spent.</p>
 
   <section class="card">
     <h2>By category</h2>
-    <p class="sub">Blue bars show what was spent; the dark line marks what was approved. Hover a row for exact figures.</p>
+    <p class="take" id="cat-take"></p>
     <div class="controls"><label for="year">Year</label><select id="year"></select></div>
-    <ul class="legend"><li><span class="sw" style="background:var(--s1)"></span>Spent</li><li><span class="sw line" style="background:var(--ink)"></span>Approved budget</li></ul>
-    <div class="chart" id="chart-bva"></div>
-    <div id="bva-2018"></div>
-    <p class="src" id="bva-src"></p>
+    <div id="cat-pairs"></div>
+    <div id="cat-note"></div>
+    <p class="src" id="cat-src"></p>
   </section>
 
   <section class="card">
-    <h2>By department, 2019 onward</h2>
-    <p class="sub">Approved budget and actual spending for one department at a time.</p>
+    <h2>By department</h2>
+    <p class="take" id="dept-take"></p>
+    <div class="controls"><label for="dyear">Year</label><select id="dyear"></select></div>
+    <div id="dept-pairs"></div>
+    <div id="dept-note"></div>
+    <p class="sub">Sewer and water figures are the town's transfer to those departments, not the full cost of running the systems.</p>
+    <p class="src" id="dept-src"></p>
+  </section>
+
+  <section class="card">
+    <h2>One department, year by year</h2>
+    <p class="take" id="hist-take"></p>
     <div class="controls"><label for="dept">Department</label><select id="dept"></select></div>
-    <ul class="legend"><li><span class="sw line" style="background:var(--s1)"></span>Spent</li><li><span class="sw dash"></span>Approved budget</li></ul>
-    <div class="chart" id="chart-dept"></div>
-    <div class="sub" id="dept-note"></div>
+    <div id="hist-pairs"></div>
+    <p class="src" id="hist-src"></p>
   </section>
 
   <section class="card">
-    <h2>Unspent budget by department, 2019 onward combined</h2>
-    <p class="sub">Approved budget minus actual spending, added up across all years shown. Unspent operating money lapses to the town's fund balance at year end. Sewer and water figures are the town's transfer to those funds, not the full cost of running them.</p>
+    <h2 id="dept-table-h">Unspent budget by department</h2>
+    <p class="sub">Approved budget minus actual spending, added up across all years shown. Unspent operating money lapses to the town's fund balance at year end.</p>
     <div id="dept-table"></div>
     <p class="src" id="dept-table-src"></p>
   </section>

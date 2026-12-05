@@ -11,28 +11,29 @@
 <body data-page="savings">
 <main><div class="wrap">
   <h1>Savings &amp; projects</h1>
-  <p class="lede">Besides its yearly operating budget, the town saves money in trust funds and capital reserve funds for future purchases, and approves capital projects such as equipment, buildings and bridges.</p>
+  <p class="lede">Besides its yearly operating budget, the town saves money in trust funds and capital reserve funds for future purchases, and approves capital items such as equipment, buildings and bridges.</p>
 
   <section class="card">
     <h2>Money held in trust and capital reserve funds</h2>
-    <p class="sub">Total held by the Trustees of Trust Funds at each year end, including school trust funds they hold. The water and sewer departments hold roughly $2.6M more in their own funds, not shown here.</p>
-    <div class="chart" id="chart-trust"></div>
+    <p class="take" id="trust-take"></p>
+    <div id="trust-cols"></div>
+    <p class="sub" style="margin-top:10px">Year-end totals held by the Trustees of Trust Funds, including school trust funds they hold. The water and sewer departments hold roughly $2.6M more in their own funds, not included here.</p>
     <p class="src" id="trust-src"></p>
   </section>
 
   <section class="card">
     <h2>Largest reserve and trust funds</h2>
-    <p class="sub">Individual fund balances at the end of the latest year, from the Trustees of Trust Funds report.</p>
-    <div id="reserve-table"></div>
+    <p class="take" id="res-take"></p>
+    <div id="res-bars"></div>
+    <p class="src" id="res-src"></p>
   </section>
 
   <section class="card">
-    <h2>Capital projects: approved vs. spent</h2>
-    <p class="sub">Equipment, building and bridge money plus deposits into reserve funds. In years where approved is well above spent (2019, 2020, 2023), the difference is mostly projects not carried out that year, such as the $1.4M King Brook Road Bridge approved in 2019.</p>
-    <ul class="legend"><li><span class="sw" style="background:var(--muted)"></span>Approved</li><li><span class="sw" style="background:var(--s1)"></span>Spent</li></ul>
-    <div class="chart" id="chart-cap"></div>
+    <h2>Capital items: approved vs. spent</h2>
+    <p class="take" id="cap-take"></p>
+    <div id="cap-pairs"></div>
+    <p class="sub">Includes equipment, buildings, bridges and deposits into reserve funds. In 2019, for example, $1.4M was approved for the King Brook Road Bridge.</p>
     <p class="src" id="cap-src"></p>
-    <details><summary>Show as a table</summary><div id="cap-table"></div></details>
   </section>
 </div></main>
 </body>

@@ -173,3 +173,12 @@ details[open] summary { margin-bottom: 8px; }
 .filters input { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
 .filters button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
 #docs-table td:first-child, #docs-table td:last-child { white-space: nowrap; }
+.briefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 14px; }
+.brief { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.brief h3 { margin: 0 0 2px; }
+.brief ul { margin: 6px 0 8px; padding-left: 20px; }
+.brief li { margin: 3px 0; font-size: 15px; }
+.brief-meta { color: var(--ink-2); font-size: 14px; margin: 0 0 4px; }
+.brief-k { font-weight: 600; font-size: 14px; margin: 8px 0 0; }
+.tag { background: #fff4d6; color: #3d2e00; border-radius: 4px; padding: 1px 6px; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .tag { background: #2e2610; color: #f5e2a8; } }

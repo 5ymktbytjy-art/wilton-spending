@@ -8,6 +8,7 @@
     ["index.html", "Overview"],
     ["spending.html", "Spending"],
     ["savings.html", "Savings & projects"],
+    ["meetings.html", "Meetings"],
     ["sources.html", "Sources & method"],
     ["about.html", "About"],
   ];
@@ -355,7 +356,59 @@
         ys.map((y) => [y, `<a href="${d.site.reports[y]}" target="_blank" rel="noopener">Annual Report of the Town Officers, ${y} (PDF)</a>`, `<span class="src">${catSrc(d, y)}</span>`]), [false, false, false], true));
     },
     about() {},
+    meetings(d) { renderMeetings(d.site); },
   };
+
+  // ---------- meetings page: links to the town's posted agendas and minutes ----------
+  // data/meeting-folders.csv: one row per board folder on wiltonnh.gov (always shown)
+  // data/meetings.csv: one row per document, written by tools/collect_meetings.py (may be empty)
+  async function renderMeetings(site) {
+    const get = (f) => fetch("data/" + f, { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).then((t) => (t.trim() ? parseCSV(t) : []));
+    const [folders, docs] = await Promise.all([get("meeting-folders.csv"), get("meetings.csv")]);
+    const fmtDate = (iso) => (iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "");
+    const ext = (u) => `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.text)}</a>`;
+
+    // folder directory
+    const boards = [...new Set(folders.map((f) => f.board))].sort();
+    const fl = (b, k) => { const f = folders.find((x) => x.board === b && x.kind === k); return f ? ext({ url: f.url, text: k }) : "<span class=\"sub\">no folder</span>"; };
+    document.getElementById("folders-table").innerHTML = tableHTML(["Board or committee", "Agendas", "Minutes"], boards.map((b) => [esc(b), fl(b, "Agendas"), fl(b, "Minutes")]), [false, false, false], true);
+
+    if (!docs.length) return;
+    const card = document.getElementById("docs-card");
+    card.hidden = false;
+    const $ = (id) => document.getElementById(id);
+    [...new Set(docs.map((r) => r.board))].sort().forEach((b) => $("f-board").insertAdjacentHTML("beforeend", `<option>${esc(b)}</option>`));
+    const dateOf = (r) => r.meeting_date || r.posted;
+    const LIMIT = 200;
+
+    // filters live in the address (?board=...&kind=...) so a filtered view can be shared
+    const qs = new URLSearchParams(location.search);
+    const ids = { board: "f-board", kind: "f-kind", from: "f-from", to: "f-to", q: "f-q" };
+    for (const k in ids) if (qs.get(k)) $(ids[k]).value = qs.get(k);
+
+    function draw() {
+      const v = Object.fromEntries(Object.entries(ids).map(([k, id]) => [k, $(id).value.trim()]));
+      const q = v.q.toLowerCase();
+      const rows = docs.filter((r) => (!v.board || r.board === v.board) && (!v.kind || r.kind === v.kind) &&
+        (!v.from || dateOf(r) >= v.from) && (!v.to || dateOf(r) <= v.to) && (!q || r.title.toLowerCase().includes(q)));
+      const shown = rows.slice(0, LIMIT);
+      $("docs-count").textContent = `Showing ${shown.length.toLocaleString("en-US")} of ${rows.length.toLocaleString("en-US")} matching documents (${docs.length.toLocaleString("en-US")} in all).`;
+      $("docs-table").innerHTML = rows.length
+        ? tableHTML(["Meeting date", "Board", "Type", "Document (opens on wiltonnh.gov)", "Posted"], shown.map((r) => [
+            r.meeting_date ? fmtDate(r.meeting_date) : "<span class=\"sub\">not in title</span>",
+            esc(r.board), esc(r.kind === "Agendas" ? "Agenda" : "Minutes"),
+            ext({ url: r.url, text: r.title }) + (r.folder_url ? ` <a class="src" href="${esc(r.folder_url)}" target="_blank" rel="noopener">folder</a>` : ""),
+            fmtDate(r.posted)]), [false, false, false, false, false], true)
+        : "<p>No documents match these filters.</p>";
+      $("docs-more").textContent = rows.length > LIMIT ? `Only the newest ${LIMIT} are listed. Narrow the board or dates to see older documents.` : "";
+      const p = new URLSearchParams(); for (const k in v) if (v[k]) p.set(k, v[k]);
+      try { history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "")); } catch (e) { /* address bar not available */ }
+    }
+    Object.values(ids).forEach((id) => $(id).addEventListener("input", draw));
+    $("f-reset").addEventListener("click", () => { Object.values(ids).forEach((id) => ($(id).value = "")); draw(); });
+    draw();
+    $("docs-src").innerHTML = `Source: document folders on the <a href="https://www.wiltonnh.gov/government/minutes_and_agendas" target="_blank" rel="noopener">Town of Wilton website</a>${site.meetingsUpdated ? `, list last checked ${esc(site.meetingsUpdated)}` : ""}. Meeting dates are read from each document's title; "Posted" is the date the town uploaded it. If a date looks wrong, the town's document is the authority.`;
+  }
 
   // ---------- boot ----------
   // ---------- year range: "#from-2022-to-2025" in the address, shared across pages ----------

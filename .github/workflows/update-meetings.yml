@@ -1,0 +1,56 @@
+# Weekly check for new agendas and minutes on wiltonnh.gov.
+# It never publishes on its own: when it finds changes it opens a pull request,
+# and nothing goes live until you click "Merge" on that pull request.
+# While tools/meetings-config.json says permission is not granted, the script
+# reads only robots.txt, stops, and nothing happens.
+name: Update meeting links
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays, 6:17 AM Eastern (11:17 UTC)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+    inputs:
+      full:
+        description: "Re-list every year (slow; use rarely)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-meetings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect meeting links
+        run: python3 tools/collect_meetings.py ${{ inputs.full && '--full' || '' }}
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/meetings.csv; then
+            echo "No new or changed documents."; exit 0
+          fi
+          added=$(git diff --numstat -- data/meetings.csv | cut -f1)
+          branch=meetings-update
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/meetings.csv data/site.json
+          git commit -m "Update meeting agenda and minutes links"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$branch" --base main \
+              --title "New meeting agendas and minutes" \
+              --body "The weekly check found about ${added} new or changed document links on wiltonnh.gov. Review the changes to data/meetings.csv, then click Merge to publish them. Close this pull request to skip them."
+          fi

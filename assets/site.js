@@ -69,10 +69,11 @@
       .map(([, board, y, m, dd, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(board)} minutes, ${MONTHS[+m - 1]} ${+dd}, ${y} (PDF)</a>`).join("; ");
   }
   function minutesBox(d, where, year) {
-    const rows = d.minutes.filter((r) => r.where === where && (year == null || r.year === String(year)));
+    // only rows checked against the minutes PDF (status "verified") are shown
+    const rows = d.minutes.filter((r) => r.status === "verified" && r.where === where && (year == null || r.year === String(year)));
     if (!rows.length) return "";
     return `<div class="minutes"><h3>From the meeting minutes</h3><ul>${rows.map((r) =>
-      `<li><b>${esc(r.topic)}${year == null ? ` (${esc(r.year)})` : ""}:</b> ${esc(r.note)}${r.status && r.status !== "verified" ? ' <span class="pending">check pending</span>' : ""}` +
+      `<li><b>${esc(r.topic)}${year == null ? ` (${esc(r.year)})` : ""}:</b> ${esc(r.note)}` +
       `<span class="cite">Source: ${minutesLinks(r.minutes)}${r.report_source ? "; " + cite(r.report_source, d.site) : ""}</span></li>`).join("")}</ul></div>`;
   }
 

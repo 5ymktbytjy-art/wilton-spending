@@ -56,7 +56,25 @@
       ...["categories.csv", "departments.csv", "capital.csv", "reserves.csv", "trust.csv"].map((f) => get(f).then(parseCSV)),
     ]);
     const [categories, departments, capital, reserves, trust] = csv;
-    return { site, categories, departments, capital, reserves, trust };
+    // optional: short factual notes from board minutes (data/minutes-notes.csv)
+    const minutes = await fetch("data/minutes-notes.csv", { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).then((t) => (t.trim() ? parseCSV(t) : [])).catch(() => []);
+    return { site, categories, departments, capital, reserves, trust, minutes };
+  }
+
+  // ---------- "From the minutes" notes ----------
+  // minutes column: "Select Board 2025-10-06 https://...; Budget Committee 2025-12-16 https://..."
+  const MONTHS = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  function minutesLinks(text) {
+    return (text || "").split(";").map((p) => p.trim().match(/^(.+?)\s+(\d{4})-(\d\d)-(\d\d)\s+(https:\/\/\S+)$/)).filter(Boolean)
+      .map(([, board, y, m, dd, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(board)} minutes, ${MONTHS[+m - 1]} ${+dd}, ${y} (PDF)</a>`).join("; ");
+  }
+  function minutesBox(d, where, year) {
+    // only rows checked against the minutes PDF (status "verified") are shown
+    const rows = d.minutes.filter((r) => r.status === "verified" && r.where === where && (year == null || r.year === String(year)));
+    if (!rows.length) return "";
+    return `<div class="minutes"><h3>From the meeting minutes</h3><ul>${rows.map((r) =>
+      `<li><b>${esc(r.topic)}${year == null ? ` (${esc(r.year)})` : ""}:</b> ${esc(r.note)}` +
+      `<span class="cite">Source: ${minutesLinks(r.minutes)}${r.report_source ? "; " + cite(r.report_source, d.site) : ""}</span></li>`).join("")}</ul></div>`;
   }
 
   // ---------- citations: turn "2025 report PDF p22-23; 2024 p44" into links ----------
@@ -291,6 +309,7 @@
       fill("trend-take", `Operating spending went from <b>${short(t[C].actual)}</b> in ${C} to <b>${short(t[L].actual)}</b> in ${L}, an increase of <b>${short(t[L].actual - t[C].actual)}</b> (${pct(t[L].actual / t[C].actual - 1)}).`);
       fill("trend-cols", columns(ys.map((y) => ({ label: y, value: t[y].actual, dim: y === "2018" }))));
       fill("trend-table", tableHTML(["Year", "Approved", "Spent", "Left unspent"], ys.map((y) => [y, usd(t[y].budget), usd(t[y].actual), usd(t[y].budget - t[y].actual)]), [false, true, true, true]));
+      fill("trend-minutes", minutesBox(d, "trend"));
       fill("trend-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${catSrc(d, y)}</span>`).join(" · "));
 
       const dYears = [...new Set(d.departments.map((r) => r.year))].sort().reverse();
@@ -299,7 +318,7 @@
         fill("dept-take", `The largest department in ${y} was <b>${esc(rows[0].label)}</b>, which spent <b>${short(rows[0].a)}</b>.`);
         fill("dept-pairs", pairs(rows));
         const notes = d.departments.filter((r) => r.year === y && r.note).map((r) => `<li><b>${esc(r.department)}:</b> ${esc(r.note)}</li>`).join("");
-        fill("dept-note", notes ? `<ul class="sub">${notes}</ul>` : "");
+        fill("dept-note", (notes ? `<ul class="sub">${notes}</ul>` : "") + minutesBox(d, "departments", y));
         fill("dept-src", srcLine(cite((d.departments.find((r) => r.year === y) || {}).source || "", site)));
       }, L);
 
@@ -340,6 +359,7 @@
       const resTot = res.reduce((s, r) => s + r.value, 0);
       fill("res-take", `These ${res.length} funds held <b>${short(resTot)}</b> at the end of ${site.latestYear}, about ${pct(resTot / l.v)} of all trust and reserve money.`);
       fill("res-bars", hbars(res, { fmt: usd }));
+      fill("res-minutes", minutesBox(d, "reserves"));
       fill("res-src", srcLine([...new Set(res.map((r) => r.src))].map((s) => cite(s, site)).join("; ")));
 
       const cap = d.capital.map((r) => ({ label: r.year, b: +r.budget, a: +r.actual, src: r.source }));
@@ -347,6 +367,7 @@
       fill("cap-take", `From ${cap[0].label} to ${cap[cap.length - 1].label}, voters approved <b>${short(cb)}</b> for capital items and <b>${short(ca)}</b> was spent (${pct(ca / cb)}).`);
       fill("cap-pairs", pairs([...cap].reverse()));
       fill("cap-table", tableHTML(["Year", "Approved", "Spent", "Difference", "Source"], cap.map((r) => [r.label, usd(r.b), usd(r.a), usd(r.b - r.a), `<span class="src">${cite(r.src, site)}</span>`]), [false, true, true, true, false], true));
+      fill("cap-minutes", minutesBox(d, "capital"));
       fill("cap-src", "Sources: " + cap.map((r) => `<span class="nw">${cite(r.src, site)}</span>`).join(" · "));
     },
 

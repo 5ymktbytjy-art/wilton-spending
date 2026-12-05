@@ -172,3 +172,7 @@ details[open] summary { margin-bottom: 8px; }
 .filters label.grow { flex: 1 1 200px; }
 .filters input { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
 .filters button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+.minutes { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--s1); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+.minutes h3 { font-size: 15px; margin: 0 0 6px; }
+.minutes ul { margin: 0; padding-left: 18px; }
+.minutes li { margin: 6px 0; font-size: 15px; }

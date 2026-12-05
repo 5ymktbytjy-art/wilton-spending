@@ -359,14 +359,14 @@
 
   // ---------- boot ----------
   // ---------- year range: "#from-2022-to-2025" in the address, shared across pages ----------
-  function readRange(all) {
+  // Default view: site.json "defaultFromYear" (2018) through the newest year, unless the address names a range.
+  function readRange(all, site) {
     const lo = all[0], hi = all[all.length - 1];
-    let m = location.hash.match(/^#from-(\d{4})-to-(\d{4})$/);
-    if (!m) { try { const v = sessionStorage.getItem("wiltonRange"); if (v) m = ("#" + v).match(/^#from-(\d{4})-to-(\d{4})$/); } catch (e) {} }
-    let f = m ? +m[1] : lo, t = m ? +m[2] : hi;
-    if (!all.includes(f)) f = lo; if (!all.includes(t)) t = hi;
-    if (f >= t) { f = lo; t = hi; }
-    return { f, t, lo, hi, isAll: f === lo && t === hi };
+    const df = all.includes(+site.defaultFromYear) ? +site.defaultFromYear : lo;
+    const m = location.hash.match(/^#from-(\d{4})-to-(\d{4})$/);
+    let f = m ? +m[1] : df, t = m ? +m[2] : hi;
+    if (!all.includes(f) || !all.includes(t) || f >= t) { f = df; t = hi; }
+    return { f, t, lo, hi, df, isDefault: f === df && t === hi };
   }
   function applyRange(d, r) {
     const inR = (y) => +y >= r.f && +y <= r.t;
@@ -394,7 +394,6 @@
         else { t = Math.min(r.hi, f + 1); f = t - 1; }
       }
       const h = `from-${f}-to-${t}`;
-      try { sessionStorage.setItem("wiltonRange", h); } catch (e) {}
       location.hash = h; location.reload();
     };
     bar.querySelector("#rb-from").addEventListener("change", (e) => go(e.target.value, bar.querySelector("#rb-to").value, "from"));
@@ -402,7 +401,7 @@
     bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go(b.dataset.f, b.dataset.t)));
     document.querySelector("header.site").after(bar);
     // keep the chosen range when moving between pages
-    if (!r.isAll) document.querySelectorAll('nav.main a, .cards-links a, main a[href$=".html"]').forEach((a) => { a.href = a.getAttribute("href") + `#from-${r.f}-to-${r.t}`; });
+    if (!r.isDefault) document.querySelectorAll('nav.main a, .cards-links a, main a[href$=".html"]').forEach((a) => { a.href = a.getAttribute("href") + `#from-${r.f}-to-${r.t}`; });
   }
 
   load().then((d) => {
@@ -410,11 +409,11 @@
     const page = document.body.dataset.page;
     if (["overview", "spending", "savings"].includes(page)) {
       const all = [...new Set(d.categories.map((x) => +x.year))].sort();
-      const r = readRange(all);
+      const r = readRange(all, d.site);
       applyRange(d, r);
       rangeBar(all, r);
       document.querySelectorAll("[data-year]").forEach((e) => { const y = +e.dataset.year; if (y < r.f || y > r.t) e.hidden = true; });
-      window.addEventListener("hashchange", () => { const n = readRange(all); if (n.f !== r.f || n.t !== r.t) location.reload(); });
+      window.addEventListener("hashchange", () => { const n = readRange(all, d.site); if (n.f !== r.f || n.t !== r.t) location.reload(); });
     }
     (pages[page] || (() => {}))(d);
   }).catch((err) => {

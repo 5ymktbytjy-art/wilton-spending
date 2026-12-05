@@ -14,5 +14,6 @@
     "2019": "reports/wilton-annual-report-2019.pdf",
     "2018": "reports/wilton-annual-report-2018.pdf"
   },
-  "correctionsForm": ""
+  "correctionsForm": "",
+  "defaultFromYear": 2018
 }

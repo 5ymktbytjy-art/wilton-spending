@@ -172,3 +172,4 @@ details[open] summary { margin-bottom: 8px; }
 .filters label.grow { flex: 1 1 200px; }
 .filters input { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
 .filters button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+#docs-table td:first-child, #docs-table td:last-child { white-space: nowrap; }

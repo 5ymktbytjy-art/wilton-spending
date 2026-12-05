@@ -151,35 +151,50 @@ def ms_date(s):
 def meeting_date(title, year_hint=None):
     """Pull the meeting date out of a document title. Returns 'YYYY-MM-DD' or ''."""
     t = title.lower().replace("_", " ")
+    t = re.sub(r"\.pdf$", "", t)
+    latest = dt.date.today().year + 1
 
     def ok(y, m, d):
-        if y < 100:
-            y += 2000
+        if y < 100:  # two-digit year: 95 -> 1995, 26 -> 2026
+            y += 2000 if y <= latest % 100 else 1900
+        if not 1950 <= y <= latest:
+            return ""
         try:
             return dt.date(y, m, d).isoformat()
         except ValueError:
             return ""
 
-    # 11.16.2026, 11-16-26, 04 02 2018, 1/5/2026
-    m = re.search(r"\b(\d{1,2})[.\-/ ](\d{1,2})[.\-/ ](\d{4}|\d{2})\b", t)
-    if m and (r := ok(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
-        return r
-    # 2026-11-16
-    m = re.search(r"\b(20\d\d)[.\-](\d{1,2})[.\-](\d{1,2})\b", t)
+    # 2026-11-17, 2026_11_17, 2026.11.17
+    m = re.search(r"\b((?:19|20)\d\d)[.\- ](\d{1,2})[.\- ](\d{1,2})(?!\d)", t)
     if m and (r := ok(int(m.group(1)), int(m.group(2)), int(m.group(3)))):
         return r
-    # January 5, 2026 / Jan 5 2026
-    m = re.search(r"\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", t)
+    # 11.16.2026, 11-16-26, 04 02 2018, 1/5/2026, 12.27.95., 07.02. 2018, 11.09,2021
+    m = re.search(r"\b(\d{1,2})[.\-/ ](\d{1,2})(?:[.\-/ ,]\s?)(\d{4}|\d{2})(?!\d)", t)
+    if m and (r := ok(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
+        return r
+    # 20141110 (YYYYMMDD) written without separators
+    m = re.search(r"(?<!\d)((?:19|20)\d\d)(\d{2})(\d{2})(?!\d)", t)
+    if m and (r := ok(int(m.group(1)), int(m.group(2)), int(m.group(3)))):
+        return r
+    # 111626 or 11162026 written without separators
+    m = re.search(r"(?<!\d)(\d{2})(\d{2})(\d{4}|\d{2})(?!\d)", t)
+    if m and (r := ok(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
+        return r
+    # January 5, 2026 / Jan 5 2026 / Jan. 5th, 2026
+    m = re.search(r"\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th|m)?,?\s+(\d{4})\b", t)
     if m and m.group(1) in MONTHS and (r := ok(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))):
         return r
     # 5 January 2026
-    m = re.search(r"\b(\d{1,2})\s+([a-z]{3,9})\.?,?\s+(\d{4})\b", t)
+    m = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\.?,?\s+(\d{4})\b", t)
     if m and m.group(2) in MONTHS and (r := ok(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))):
         return r
-    # 11.16 with the year taken from the folder name
+    # 11.16 or January 5 with the year taken from the folder name
     if year_hint:
         m = re.search(r"\b(\d{1,2})[.\-/](\d{1,2})\b", t)
         if m and (r := ok(int(year_hint), int(m.group(1)), int(m.group(2)))):
+            return r
+        m = re.search(r"\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b", t)
+        if m and m.group(1) in MONTHS and (r := ok(int(year_hint), MONTHS[m.group(1)], int(m.group(2)))):
             return r
     return ""
 

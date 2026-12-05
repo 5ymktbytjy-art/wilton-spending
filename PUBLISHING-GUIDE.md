@@ -75,3 +75,16 @@ Browsers block a page opened straight from your files from reading the data file
 
 - Review every page once; the site lists figures from the reports only, with no commentary.
 - The site says clearly it is independent and not a town publication. Keep that banner.
+
+## Meetings page (agendas and minutes)
+
+`meetings.html` links to the agendas and minutes the town posts on wiltonnh.gov. It never copies the town's files; every link opens the original.
+
+- `data/meeting-folders.csv`: each board's Agendas and Minutes folder on the town site. Always shown.
+- `data/meetings.csv`: one row per document (board, type, meeting date, title, link, date posted). The document search and filters appear only when this file has rows.
+- `tools/collect_meetings.py`: fills `data/meetings.csv`. Run it with `python3 tools/collect_meetings.py`.
+- `.github/workflows/update-meetings.yml`: runs the collector every Monday morning. If it finds new documents it opens a **pull request**; nothing goes live until you click **Merge** on it.
+
+**Why the collector is switched off.** The town's site lists documents through a service that its `robots.txt` asks automated tools not to use. The collector follows that rule. It only runs if `tools/meetings-config.json` records written permission from the town (`"granted": true`, plus who gave it and the date). Until then the weekly job checks the rule, does nothing and changes nothing.
+
+**One-time GitHub setting for the weekly pull requests** (only needed once permission is granted): on github.com open the repository, then **Settings → Actions → General**. Under **Workflow permissions** choose **Read and write permissions** and tick **Allow GitHub Actions to create and approve pull requests**, then **Save**.

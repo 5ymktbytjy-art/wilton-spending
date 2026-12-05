@@ -165,3 +165,10 @@ details[open] summary { margin-bottom: 8px; }
 .rb-presets button[aria-pressed="true"] { background: var(--s1); border-color: var(--s1); color: #fff; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 640px) { .rb-presets { margin-left: 0; width: 100%; } }
+
+/* meetings page filters */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 8px 0 12px; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.filters label.grow { flex: 1 1 200px; }
+.filters input { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.filters button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }

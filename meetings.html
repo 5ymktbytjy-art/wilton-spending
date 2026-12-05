@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetings | Wilton, NH Town Spending</title>
+<meta name="description" content="Links to the meeting agendas and minutes posted by the Town of Wilton, NH, by board and date.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="meetings">
+<main><div class="wrap">
+  <h1>Meeting agendas &amp; minutes</h1>
+  <p class="lede">Links to the agendas and minutes that the Town of Wilton posts for its boards and committees. Every link opens the town's own document on wiltonnh.gov; nothing here is copied or edited.</p>
+
+  <section class="card" id="docs-card" hidden>
+    <h2>Find a document</h2>
+    <div class="filters">
+      <label>Board<select id="f-board"><option value="">All boards</option></select></label>
+      <label>Type<select id="f-kind"><option value="">Agendas and minutes</option><option>Agendas</option><option>Minutes</option></select></label>
+      <label>From<input type="date" id="f-from"></label>
+      <label>To<input type="date" id="f-to"></label>
+      <label class="grow">Title contains<input type="search" id="f-q" placeholder="e.g. budget, public hearing"></label>
+      <button type="button" id="f-reset">Clear filters</button>
+    </div>
+    <p class="sub" id="docs-count" aria-live="polite"></p>
+    <div id="docs-table"></div>
+    <p class="sub" id="docs-more"></p>
+    <p class="src" id="docs-src"></p>
+  </section>
+
+  <section class="card">
+    <h2>Every board's folders on the town website</h2>
+    <p class="sub">The town files each board's agendas and minutes in folders by year. These links open those folders on wiltonnh.gov.</p>
+    <div id="folders-table"></div>
+    <p class="src">Source: <a href="https://www.wiltonnh.gov/government/minutes_and_agendas" target="_blank" rel="noopener">Town of Wilton, Minutes and Agendas</a>. Town Meeting minutes are on a separate page: <a href="https://www.wiltonnh.gov/government/town_meeting_minutes" target="_blank" rel="noopener">Town Meeting Minutes</a>.</p>
+  </section>
+</div></main>
+</body>
+</html>

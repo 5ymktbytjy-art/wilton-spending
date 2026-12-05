@@ -1,0 +1,11 @@
+{
+  "user_agent": "wiltonspending.org meetings index (+https://wiltonspending.org/about.html)",
+  "delay_seconds": 3,
+  "max_requests_per_run": 400,
+  "permission": {
+    "granted": false,
+    "from": "",
+    "date": "",
+    "note": "Set granted to true only after the Town of Wilton says in writing that this site may use its document listing service. Record who said so and when."
+  }
+}

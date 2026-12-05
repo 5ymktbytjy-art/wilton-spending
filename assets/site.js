@@ -62,14 +62,25 @@
   // ---------- citations: turn "2025 report PDF p22-23; 2024 p44" into links ----------
   function cite(text, site) {
     if (!text) return "";
-    let year = null;
-    return text.split(";").map((part) => {
+    let year = null, prev = null;
+    const out = [];
+    text.split(";").forEach((part) => {
+      part = part.trim();
       const y = part.match(/\b(20\d\d)\b/); if (y) year = y[1];
       const file = year && site.reports[year];
-      return esc(part.trim()).replace(/\bp(\d+)(?:-(\d+))?/g, (m, a, b) =>
-        file ? `<a href="${file}#page=${a}" target="_blank" rel="noopener" title="Open the ${year} report at PDF page ${a}">p.${a}${b ? "–" + b : ""}</a>` : m);
-    }).join("; ");
+      const html = esc(part.replace(/report PDF/, "Town Report,")).replace(/\bp(\d+)(?:-(\d+))?/g, (m, a, b) =>
+        file ? `<a href="${file}#page=${a}" target="_blank" rel="noopener" title="Open the ${year} town report at page ${a}">p.${a}${b ? "–" + b : ""}</a>` : m);
+      // same report as the previous citation: list just the extra pages
+      if (year === prev && out.length) out[out.length - 1] += ", " + html.replace(/^\d{4} Town Report, /, "").replace(/^\d{4} /, "");
+      else out.push(html);
+      prev = year;
+    });
+    return out.join("; ");
   }
+
+  // budget-summary source pages for one year, as citation links
+  const catSrc = (d, y) => cite([...new Set(d.categories.filter((r) => +r.year === +y).map((r) => r.source))].join("; "), d.site);
+  const srcLine = (html) => `<span class="cite">Source: ${html}</span>`;
 
   // ---------- layout ----------
   function layout(site) {
@@ -251,13 +262,17 @@
       const t0 = tYears[0], t1 = tYears[tYears.length - 1];
       const unspent = t[L].budget - t[L].actual;
       fill("lede", `In ${L} the town spent <b>${short(t[L].actual)}</b> on day-to-day operations, <b>${pct(t[L].actual / t[C].actual - 1)}</b> more than in ${C}, and left <b>${short(unspent)}</b> of its operating budget unspent. Money held in trust and capital reserve funds reached <b>${short(trust[t1])}</b> at the end of ${t1}, about <b>${(trust[t1] / trust[t0]).toFixed(1)} times</b> what it was at the end of ${t0}.`);
-      fill("t-spent", short(t[L].actual)); fill("t-spent-n", `vs ${short(t[C].actual)} in ${C}`);
-      fill("t-unspent", short(unspent)); fill("t-unspent-n", `of a ${short(t[L].budget)} operating budget (${pct(unspent / t[L].budget)})`);
-      fill("t-trust", short(trust[t1])); fill("t-trust-n", `up from ${short(trust[t0])} at end of ${t0}`);
+      const tsrc = (y) => cite((d.trust.find((r) => +r.year_end === y) || {}).source || "", site);
+      fill("lede-src", `Sources: ${L} spending and budget: ${catSrc(d, L)}. ${C} spending: ${catSrc(d, C)}. Trust funds: end of ${t1}: ${tsrc(t1)}; end of ${t0}: ${tsrc(t0)}.`);
+      fill("t-spent", short(t[L].actual)); fill("t-spent-n", `vs ${short(t[C].actual)} in ${C}` + srcLine(`${catSrc(d, L)}; ${catSrc(d, C)}`));
+      fill("t-unspent", short(unspent)); fill("t-unspent-n", `of a ${short(t[L].budget)} operating budget (${pct(unspent / t[L].budget)})` + srcLine(catSrc(d, L)));
+      fill("t-trust", short(trust[t1])); fill("t-trust-n", `up from ${short(trust[t0])} at end of ${t0}` + srcLine(`${tsrc(t1)}; ${tsrc(t0)}`));
       const cap = d.capital.find((r) => +r.year === L);
-      if (cap) { fill("t-cap", short(+cap.actual)); fill("t-cap-n", `of ${short(+cap.budget)} approved for ${L}`); }
+      if (cap) { fill("t-cap", short(+cap.actual)); fill("t-cap-n", `of ${short(+cap.budget)} approved for ${L}` + srcLine(cite(cap.source, site))); }
       stackedChart(document.getElementById("chart-stack"), d.categories, site);
-      fill("stack-table", tableHTML(["Year", ...CATS, "Total"], Object.keys(t).sort().map((y) => [y, ...CATS.map((c) => { const r = d.categories.find((q) => q.year === y && q.category === c); return r ? usd(+r.actual) : ""; }), usd(t[y].actual)]), [false, ...CATS.map(() => true), true]));
+      const ys = Object.keys(t).sort();
+      fill("stack-src", "Sources, each year's budget summary: " + ys.map((y) => `<span class="nw">${y}: ${catSrc(d, y).replace(/^\d{4} Town Report, /, "").replace(/; \d{4} Town Report, /g, ", ")}</span>`).join(" · "));
+      fill("stack-table", tableHTML(["Year", ...CATS, "Total", "Source"], ys.map((y) => [y, ...CATS.map((c) => { const r = d.categories.find((q) => q.year === y && q.category === c); return r ? usd(+r.actual) : ""; }), usd(t[y].actual), `<span class="src">${catSrc(d, y)}</span>`]), [false, ...CATS.map(() => true), true, false], true));
     },
 
     spending(d) {
@@ -294,6 +309,7 @@
         const b = rs.reduce((s, r) => s + +r.budget, 0), a = rs.reduce((s, r) => s + +r.actual, 0);
         return { x, b, a, u: b - a };
       }).sort((p, q) => q.u - p.u);
+      fill("dept-table-src", "Sources, each year's budget summary: " + [...new Set(d.departments.map((r) => r.year))].sort().map((y) => `<span class="nw">${y}: ${cite((d.departments.find((r) => r.year === y) || {}).source || "", site)}</span>`).join(" · "));
       fill("dept-table", tableHTML(["Department", "Approved", "Spent", "Unspent", "Share unspent"], tot.map((r) => [r.x, usd(r.b), usd(r.a), usd(r.u), pct(r.u / r.b)]), [false, true, true, true, true]));
     },
 
@@ -305,6 +321,7 @@
         d.reserves.map((r) => [esc(r.fund), usd(+r.balance_2025), `<span class="src">${cite(r.source, site)}</span>`]), [false, true, false], true));
       const cap = d.capital.map((r) => ({ y: +r.year, b: +r.budget, a: +r.actual, src: r.source }));
       pairedChart(document.getElementById("chart-cap"), cap);
+      fill("cap-src", "Sources: " + cap.map((r) => `<span class="nw">${r.y}: ${cite(r.src, site).replace(/^\d{4} Town Report, /, "")}</span>`).join(" · "));
       fill("cap-table", tableHTML(["Year", "Approved", "Spent", "Not spent", "Source"], cap.map((r) => [r.y, usd(r.b), usd(r.a), usd(r.b - r.a), `<span class="src">${cite(r.src, site)}</span>`]), [false, true, true, true, false], true));
     },
 

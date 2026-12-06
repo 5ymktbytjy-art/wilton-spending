@@ -423,12 +423,19 @@
         fill("govfin-body", '<p class="note">Not yet added. The figures will come from the Census Bureau\'s <a href="https://www.census.gov/data/datasets/2022/econ/local/public-use-datasets.html" target="_blank" rel="noopener">2022 Individual Unit File</a> for local governments.</p>');
       } else {
         const sect = (c) => gov.filter((r) => r.category === c);
-        fill("govfin-body", ["Revenue", "Spending", "Debt"].filter((c) => sect(c).length).map((c) => {
+        const sum = (c) => sect(c).reduce((a, r) => a + +r.amount, 0);
+        const imp = gov.filter((r) => r.census_flag === "imputed").length;
+        const t22 = t["2022"];
+        const intro = `<p class="take">The Census Bureau's file lists <b>${usd(sum("Revenue"))}</b> of general revenue and <b>${usd(sum("Spending"))}</b> of spending for the Town of Wilton in 2022.` +
+          (t22 ? ` For comparison, the town's 2022 report shows <b>${usd(t22.actual)}</b> of operating spending (${catSrc(d, 2022)}).` : "") + `</p>` +
+          (imp ? `<p class="note"><b>${imp === gov.length ? "All" : imp + " of the"} ${gov.length} figures for Wilton are marked "imputed"</b> in the Census Bureau's file. The file's technical documentation lists each figure's flag as Reported, Imputed, Analyst correction, Unknown or Not applicable; "imputed" figures were estimated by the Bureau rather than reported. The Bureau rounds every amount to the nearest $1,000.</p>` : "");
+        fill("govfin-body", intro + ["Revenue", "Spending", "Debt"].filter((c) => sect(c).length).map((c) => {
           const rs = sect(c).map((r) => ({ label: r.item, value: +r.amount })).sort((a, b) => b.value - a.value);
-          return `<h3>${c}</h3>` + hbars(rs, { fmt: usd }) +
+          return `<h3>${c}${c === "Debt" ? "" : ": " + usd(sum(c))}</h3>` + hbars(rs, { fmt: usd }) +
             `<details><summary>See the ${c.toLowerCase()} figures with their Census item codes</summary>` +
-            tableHTML(["Item", "Amount", "Census item code", "Per resident"], sect(c).map((r) => [esc(r.item), usd(+r.amount), esc(r.item_code), pop ? usd(+r.amount / +pop.value) : ""]), [false, true, false, true], true) + "</details>";
-        }).join("") + `<p class="src">${srcLine([...new Set(gov.map((r) => `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_name)}</a>`))].join("; "))}</p>`);
+            tableHTML(["Item", "Amount", "Census item code", "Census flag", "Per resident"], [...sect(c)].sort((a, b) => b.amount - a.amount).map((r) => [esc(r.item), usd(+r.amount), esc(r.item_code), esc(r.census_flag || ""), pop ? usd(+r.amount / +pop.value) : ""]), [false, true, false, false, true], true) + "</details>";
+        }).join("") + `<p class="src">${srcLine([...new Set(gov.map((r) => `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_name)}</a>`))].join("; ") +
+          ` (<a href="https://www.census.gov/data/datasets/2022/econ/local/public-use-datasets.html" target="_blank" rel="noopener">dataset page</a>; <a href="https://github.com/5ymktbytjy-art/wilton-spending/tree/main/census-raw" target="_blank" rel="noopener">Wilton's rows and the technical documentation</a>). Per resident uses the 2020 Census population.`)}</p>`);
       }
     },
     about() {},

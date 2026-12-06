@@ -49,6 +49,26 @@ FIELDS = ["board", "kind", "meeting_date", "title", "url", "posted", "folder_url
 
 BASE = "https://www.wiltonnh.gov"
 LIST_SERVICE = BASE + "/portal/svc/ContentItemSvc.asmx/GetItemList"
+# The town's document widget sends its display settings with every listing request;
+# the service answers HTTP 500 without them. These are the values its own page uses.
+WIDGET_PARAMS = json.dumps({
+    "ContextId": 13881920, "OneLink": "/cms/One.aspx",
+    "RawUrl": "/cms/One.aspx?pageId=13746911&portalId=13599924&objectId.273373=13905237&contextId.273373=13881920&parentId.273373=13881926",
+    "Extension": "273373", "ClientId": "ctl00_ContentPlaceHolder1_ctl12", "Place": "cms",
+    "ThisRequest": "https://www.wiltonnh.gov:443/cms/One.aspx?pageId=13746911&portalId=13599924&objectId.273373=13905237&contextId.273373=13881920&parentId.273373=13881926",
+    "Link": "/cms/One.aspx?portalId=13599924&pageId=13746911&objectId.273373=13905237&contextId.273373=13881920",
+    "PortalId": "13599924", "PageId": "13746911", "HideDescription": True,
+    "ShowDispSettings": False, "ShowSecurity": False, "ShowActivity": False, "ShowSubscription": True, "id": 5,
+    "csFolder.html": "/Common/controls/ContentItemModern/Controls/csFolder.html",
+    "csFile.html": "/Common/controls/ContentItemModern/Controls/csFile.html",
+    "csLink.html": "/Common/controls/ContentItemModern/Controls/csLink.html",
+    "csMove.html": "/Common/controls/ContentItemModern/Controls/csMove.html",
+    "csDisplaySettings.html": "/Common/controls/ContentItemModern/Controls/csDisplaySettings.html",
+    "csFileProps.html": "/Common/controls/ContentItemModern/Controls/csFileProps.html",
+    "csContentActivity.html": "/Common/controls/ContentItemModern/Controls/csContentActivity.html",
+    "csContentAlert.html": "/Common/controls/ContentItemModern/Controls/csContentAlert.html",
+    "searchVal": "", "Segment": "https://www.wiltonnh.gov/cms/One.aspx", "InstanceId": "273373",
+}, separators=(",", ":"))
 FOLDER_LINK = (BASE + "/cms/One.aspx?pageId=13746911&portalId=13599924"
                "&objectId.273373={id}&contextId.273373=13881920&parentId.273373={parent}")
 
@@ -98,11 +118,12 @@ class Client:
         wait = self.last + self.delay - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        body = json.dumps({"parentId": int(folder_id)}).encode()
+        body = json.dumps({"parentId": str(folder_id), "Params": WIDGET_PARAMS}).encode()
         req = urllib.request.Request(LIST_SERVICE, data=body, method="POST", headers={
             "User-Agent": self.ua,
             "Content-Type": "application/json; charset=utf-8",
             "Accept": "application/json",
+            "requestFrom": "contentItem",
         })
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -130,35 +151,50 @@ def ms_date(s):
 def meeting_date(title, year_hint=None):
     """Pull the meeting date out of a document title. Returns 'YYYY-MM-DD' or ''."""
     t = title.lower().replace("_", " ")
+    t = re.sub(r"\.pdf$", "", t)
+    latest = dt.date.today().year + 1
 
     def ok(y, m, d):
-        if y < 100:
-            y += 2000
+        if y < 100:  # two-digit year: 95 -> 1995, 26 -> 2026
+            y += 2000 if y <= latest % 100 else 1900
+        if not 1950 <= y <= latest:
+            return ""
         try:
             return dt.date(y, m, d).isoformat()
         except ValueError:
             return ""
 
-    # 11.16.2026, 11-16-26, 04 02 2018, 1/5/2026
-    m = re.search(r"\b(\d{1,2})[.\-/ ](\d{1,2})[.\-/ ](\d{4}|\d{2})\b", t)
-    if m and (r := ok(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
-        return r
-    # 2026-11-16
-    m = re.search(r"\b(20\d\d)[.\-](\d{1,2})[.\-](\d{1,2})\b", t)
+    # 2026-11-17, 2026_11_17, 2026.11.17
+    m = re.search(r"\b((?:19|20)\d\d)[.\- ](\d{1,2})[.\- ](\d{1,2})(?!\d)", t)
     if m and (r := ok(int(m.group(1)), int(m.group(2)), int(m.group(3)))):
         return r
-    # January 5, 2026 / Jan 5 2026
-    m = re.search(r"\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", t)
+    # 11.16.2026, 11-16-26, 04 02 2018, 1/5/2026, 12.27.95., 07.02. 2018, 11.09,2021
+    m = re.search(r"\b(\d{1,2})[.\-/ ](\d{1,2})(?:[.\-/ ,]\s?)(\d{4}|\d{2})(?!\d)", t)
+    if m and (r := ok(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
+        return r
+    # 20141110 (YYYYMMDD) written without separators
+    m = re.search(r"(?<!\d)((?:19|20)\d\d)(\d{2})(\d{2})(?!\d)", t)
+    if m and (r := ok(int(m.group(1)), int(m.group(2)), int(m.group(3)))):
+        return r
+    # 111626 or 11162026 written without separators
+    m = re.search(r"(?<!\d)(\d{2})(\d{2})(\d{4}|\d{2})(?!\d)", t)
+    if m and (r := ok(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
+        return r
+    # January 5, 2026 / Jan 5 2026 / Jan. 5th, 2026
+    m = re.search(r"\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th|m)?,?\s+(\d{4})\b", t)
     if m and m.group(1) in MONTHS and (r := ok(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))):
         return r
     # 5 January 2026
-    m = re.search(r"\b(\d{1,2})\s+([a-z]{3,9})\.?,?\s+(\d{4})\b", t)
+    m = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\.?,?\s+(\d{4})\b", t)
     if m and m.group(2) in MONTHS and (r := ok(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))):
         return r
-    # 11.16 with the year taken from the folder name
+    # 11.16 or January 5 with the year taken from the folder name
     if year_hint:
         m = re.search(r"\b(\d{1,2})[.\-/](\d{1,2})\b", t)
         if m and (r := ok(int(year_hint), int(m.group(1)), int(m.group(2)))):
+            return r
+        m = re.search(r"\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b", t)
+        if m and m.group(1) in MONTHS and (r := ok(int(year_hint), MONTHS[m.group(1)], int(m.group(2)))):
             return r
     return ""
 
@@ -169,6 +205,8 @@ def walk(client, board, kind, folder_id, parent_id, only_years, rows, year=None,
         if it.get("Type") == "content_folder":
             y = name if re.fullmatch(r"(19|20)\d\d", name) else year
             if depth == 0 and only_years and y and int(y) not in only_years:
+                continue
+            if it.get("ChildrenCount") == 0:
                 continue
             if depth < 3:
                 walk(client, board, kind, it["ObjectId"], folder_id, only_years, rows, y, depth + 1)

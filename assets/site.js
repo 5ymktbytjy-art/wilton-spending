@@ -380,12 +380,32 @@
     meetings(d) { renderMeetings(d.site); },
   };
 
+  // ---------- meetings page: short summaries of each board's latest minutes (data/minutes-summaries.json) ----------
+  async function renderBriefs() {
+    let d;
+    try { d = await fetch("data/minutes-summaries.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)); } catch (e) { d = null; }
+    if (!d || !d.summaries || !d.summaries.length) return;
+    const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    const list = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+    document.getElementById("brief-note").textContent = d.note || "";
+    document.getElementById("briefs").innerHTML = d.summaries.map((s) => `<article class="brief">
+      <h3>${esc(s.board)}</h3>
+      <p class="brief-meta">Meeting of ${esc(fmt(s.date))}${s.status ? ` · <span class="tag">${esc(s.status)}</span>` : ""}</p>
+      ${s.points && s.points.length ? list(s.points) : ""}
+      ${s.votes && s.votes.length ? `<p class="brief-k">Votes</p>${list(s.votes)}` : `<p class="brief-k">No votes recorded.</p>`}
+      ${s.next ? `<p class="brief-meta">Next meeting: ${esc(s.next)}</p>` : ""}
+      <p class="src">Source: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} (PDF, wiltonnh.gov)</a></p>
+    </article>`).join("");
+    document.getElementById("brief-card").hidden = false;
+  }
+
   // ---------- meetings page: links to the town's posted agendas and minutes ----------
   // data/meeting-folders.csv: one row per board folder on wiltonnh.gov (always shown)
   // data/meetings.csv: one row per document, written by tools/collect_meetings.py (may be empty)
   async function renderMeetings(site) {
     const get = (f) => fetch("data/" + f, { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).then((t) => (t.trim() ? parseCSV(t) : []));
     const [folders, docs] = await Promise.all([get("meeting-folders.csv"), get("meetings.csv")]);
+    renderBriefs();
     const fmtDate = (iso) => (iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "");
     const ext = (u) => `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.text)}</a>`;
 

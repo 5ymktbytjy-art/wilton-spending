@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Census data | Wilton, NH Town Spending</title>
+<meta name="description" content="U.S. Census Bureau figures for Wilton, NH: population, income, housing, town government finances, and town spending per resident.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="census">
+<main><div class="wrap">
+  <h1>Wilton in Census data</h1>
+  <p class="lede">Figures the U.S. Census Bureau publishes for <i>Wilton town, Hillsborough County, New Hampshire</i>, and the town's operating spending divided by its population.</p>
+  <p class="sub">Jump to: <a href="#people">People</a> · <a href="#income">Income</a> · <a href="#housing">Housing</a> · <a href="#per-resident">Spending per resident</a> · <a href="#govfin">Town finances in the Census of Governments</a> · <a href="#census-notes">About these figures</a></p>
+  <div id="census-status"></div>
+
+  <div class="tiles" id="census-tiles"></div>
+
+  <section class="card" id="people">
+    <h2>People</h2>
+    <div id="people-table"></div>
+  </section>
+
+  <section class="card" id="income">
+    <h2>Income</h2>
+    <div id="income-table"></div>
+  </section>
+
+  <section class="card" id="housing">
+    <h2>Housing</h2>
+    <div id="housing-table"></div>
+  </section>
+
+  <section class="card" id="per-resident">
+    <h2>Town operating spending per resident</h2>
+    <p class="take" id="pr-take"></p>
+    <div id="pr-bars"></div>
+    <details><summary>See the calculation for each year</summary><div id="pr-table"></div></details>
+    <p class="sub" id="pr-note"></p>
+    <p class="src" id="pr-src"></p>
+  </section>
+
+  <section class="card" id="govfin">
+    <h2>Town finances in the 2022 Census of Governments</h2>
+    <p class="sub">Every five years the Census Bureau collects revenue, spending and debt from each local government in a standard format, so towns can be compared. These are the Bureau's figures for the Town of Wilton's 2022 fiscal year. The Bureau groups money differently from the town report, so its totals will not match the town's budget summary line for line.</p>
+    <div id="govfin-body"></div>
+  </section>
+
+  <section class="card" id="census-notes">
+    <h2>About these figures</h2>
+    <ul>
+      <li><b>2020 Census</b> figures are a full count of everyone living in Wilton on April 1, 2020.</li>
+      <li><b>American Community Survey (ACS) 5-year</b> figures are estimates from a sample of households surveyed over five years (2020 to 2024 for the figures here). Each comes with a margin of error, shown as ±. The Census Bureau's margins are at 90% confidence: the true figure is likely within that range. For a town of Wilton's size, the margins can be large.</li>
+      <li>Dollar amounts from the ACS are in 2024 dollars.</li>
+      <li>"Spending per resident" divides the operating spending shown on the <a href="spending.html">Spending</a> page by the 2020 Census population. It does not include capital purchases, reserve deposits, school or county taxes.</li>
+      <li>Census figures cover the whole town, including the Wilton village area the Census Bureau also reports separately as a "census designated place."</li>
+    </ul>
+    <p class="sub">Data file: <a href="data/census.csv">census.csv</a> (every figure with its table and source link).</p>
+  </section>
+</div></main>
+</body>
+</html>

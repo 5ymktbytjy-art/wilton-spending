@@ -1,0 +1,537 @@
+330000227533NEW HAMPSHIRE                                                                                             136627522             063022
+331001130730BELKNAP COUNTY                                                  Belknap                            99001    6155122             123122
+331003193707CARROLL COUNTY                                                  Carroll                            99003    4916722             123122
+331005169994CHESHIRE COUNTY                                                 Cheshire                           99005    7622822             123122
+331007169995COOS COUNTY                                                     Coos                               99007    3117422             123122
+331009108941GRAFTON COUNTY                                                  Grafton                            99009    9069122             063022
+331011130731HILLSBOROUGH COUNTY                                             Hillsborough                       99011   41873522             063022
+331013169996MERRIMACK COUNTY                                                Merrimack                          99013   15262222             123122
+331015169997ROCKINGHAM COUNTY                                               Rockingham                         99015   31130722             123122
+331017202147STRAFFORD COUNTY                                                Strafford                          99017   13153322             123122
+331019204916SULLIVAN COUNTY                                                 Sullivan                           99019    4326722             063022
+332001169998LACONIA CITY                                                    Belknap                            40180    1664622             063022
+332005169999KEENE CITY                                                      Cheshire                           39300    2269922             063022
+332007130732BERLIN CITY                                                     Coos                               05140     981322             063022
+332009170000LEBANON CITY                                                    Grafton                            41300    1380822             123122
+332011108944NASHUA CITY                                                     Hillsborough                       50260    8916722             063022
+332011170001MANCHESTER CITY                                                 Hillsborough                       45140   11254622             063022
+332013183890FRANKLIN CITY                                                   Merrimack                          27380     875322             063022
+332013204917CONCORD CITY                                                    Merrimack                          14200    4392422             063022
+332015170002PORTSMOUTH CITY                                                 Rockingham                         62900    2155722             063022
+332017170003ROCHESTER CITY                                                  Strafford                          65140    3171922             063022
+332017202148DOVER CITY                                                      Strafford                          18820    3244322             063022
+332017211223SOMERSWORTH CITY                                                Strafford                          69940    1228622             063022
+332019208735CLAREMONT CITY                                                  Sullivan                           12900    1294422             123122
+333001108946CENTER HARBOR TOWN                                              Belknap                            10660     109722             033122
+333001130733MEREDITH TOWN                                                   Belknap                            47140     647622             123122
+333001170004ALTON TOWN                                                      Belknap                            01060     536422             123122
+333001170005GILFORD TOWN                                                    Belknap                            28740     727822             123122
+333001170006GILMANTON TOWN                                                  Belknap                            28980     379722             123122
+333001170007NEW HAMPTON TOWN                                                Belknap                            51540     223422             123122
+333001170008SANBORNTON TOWN                                                 Belknap                            67300     301222             123122
+333001190878BELMONT TOWN                                                    Belknap                            04740     731422             123122
+333001208736BARNSTEAD TOWN                                                  Belknap                            03220     477722             123122
+333001208737TILTON TOWN                                                     Belknap                            77060     355622             123122
+333003108947JACKSON TOWN                                                    Carroll                            38260      86622             123122
+333003108948TUFTONBORO TOWN                                                 Carroll                            77620     243622             123122
+333003130734BARTLETT TOWN                                                   Carroll                            03700     281422             123122
+333003130735HARTS LOCATION TOWN                                             Carroll                            34500       4522             123122
+333003170009BROOKFIELD TOWN                                                 Carroll                            07940      68822             123122
+333003170010CHATHAM TOWN                                                    Carroll                            11780      36422             123122
+333003170011FREEDOM TOWN                                                    Carroll                            27700     159322             123122
+333003170012MOULTONBOROUGH TOWN                                             Carroll                            49380     421122             123122
+333003170013SANDWICH TOWN                                                   Carroll                            67780     136722             123122
+333003170014WAKEFIELD TOWN                                                  Carroll                            78180     512222             123122
+333003183963WOLFEBORO TOWN                                                  Carroll                            86420     645022             123122
+333003186516CONWAY TOWN                                                     Carroll                            14660    1034022             123122
+333003190879TAMWORTH TOWN                                                   Carroll                            76100     309422             123122
+333003202149ALBANY TOWN                                                     Carroll                            00420      74922             123122
+333003204918EATON TOWN                                                      Carroll                            23380      40222             123122
+333003208738EFFINGHAM TOWN                                                  Carroll                            23620     148122             123122
+333003208739MADISON TOWN                                                    Carroll                            45060     263222             123122
+333003208740OSSIPEE TOWN                                                    Carroll                            58740     438322             123122
+333005108949GILSUM TOWN                                                     Cheshire                           29220      80722             123122
+333005108950STODDARD TOWN                                                   Cheshire                           73700     125422             063022
+333005108951WALPOLE TOWN                                                    Cheshire                           78420     403222             123122
+333005130736JAFFREY TOWN                                                    Cheshire                           38500     528722             123122
+333005170015ALSTEAD TOWN                                                    Cheshire                           00820     195122             123122
+333005170017HINSDALE TOWN                                                   Cheshire                           36660     390622             063022
+333005170018NELSON TOWN                                                     Cheshire                           50580      74022             123122
+333005170019RICHMOND TOWN                                                   Cheshire                           64420     112622             123122
+333005170020ROXBURY TOWN                                                    Cheshire                           65700      22122             123122
+333005170021SULLIVAN TOWN                                                   Cheshire                           74900      67422             123122
+333005170022TROY TOWN                                                       Cheshire                           77380     211722             123122
+333005170023WESTMORELAND TOWN                                               Cheshire                           82660     170222             123122
+333005183962RINDGE TOWN                                                     Cheshire                           64580     612922             123122
+333005186517SURRY TOWN                                                      Cheshire                           75300      74722             123122
+333005193708DUBLIN TOWN                                                     Cheshire                           19140     155522             123122
+333005193709SWANZEY TOWN                                                    Cheshire                           75700     727122             123122
+333005202150MARLOW TOWN                                                     Cheshire                           45700      73322             123122
+333005202151WINCHESTER TOWN                                                 Cheshire                           85540     421722             063022
+333005204919FITZWILLIAM TOWN                                                Cheshire                           26500     237622             123122
+333005204920MARLBOROUGH TOWN                                                Cheshire                           45460     208622             123122
+333005208741CHESTERFIELD TOWN                                               Cheshire                           12260     364422             123122
+333007108952DALTON TOWN                                                     Coos                               16820      87822             123122
+333007108953PITTSBURG TOWN                                                  Coos                               61780      82122             123122
+333007108954STRATFORD TOWN                                                  Coos                               74180      67922             123122
+333007130737WHITEFIELD TOWN                                                 Coos                               84420     219722             123122
+333007139256ERROL TOWN                                                      Coos                               25140      26322             123122
+333007139257JEFFERSON TOWN                                                  Coos                               38820     104922             123122
+333007170024CARROLL TOWN                                                    Coos                               10100      75522             123122
+333007170025CLARKSVILLE TOWN                                                Coos                               13220      24922             123122
+333007170026COLUMBIA TOWN                                                   Coos                               13940      74422             123122
+333007170027DUMMER TOWN                                                     Coos                               19300      28222             123122
+333007170028MILAN TOWN                                                      Coos                               47860     123322             123122
+333007170029NORTHUMBERLAND TOWN                                             Coos                               56100     211722             033122
+333007170030RANDOLPH TOWN                                                   Coos                               63860      28422             123122
+333007170031STARK TOWN                                                      Coos                               73060      49522             123122
+333007183960LANCASTER TOWN                                                  Coos                               40420     323422             013122
+333007186518SHELBURNE TOWN                                                  Coos                               68980      34222             123122
+333007193710GORHAM TOWN                                                     Coos                               30260     259322             123122
+333007202152COLEBROOK TOWN                                                  Coos                               13780     213422             123122
+333007208742STEWARTSTOWN TOWN                                               Coos                               73380      92522             123122
+333009108956DORCHESTER TOWN                                                 Grafton                            18740      35922             123122
+333009108957GRAFTON TOWN                                                    Grafton                            30820     133722             123122
+333009108958LYME TOWN                                                       Grafton                            44260     168522             123122
+333009130738BATH TOWN                                                       Grafton                            03940     110722             123122
+333009130739BRISTOL TOWN                                                    Grafton                            07700     315622             123122
+333009130740HOLDERNESS TOWN                                                 Grafton                            36900     213122             063022
+333009130741LANDAFF TOWN                                                    Grafton                            40660      44222             123122
+333009130742LYMAN TOWN                                                      Grafton                            44100      53222             123122
+333009130743ORFORD TOWN                                                     Grafton                            58500     131522             123122
+333009130744RUMNEY TOWN                                                     Grafton                            65940     157522             123122
+333009170033ALEXANDRIA TOWN                                                 Grafton                            00580     162822             123122
+333009170034ASHLAND TOWN                                                    Grafton                            02020     206722             123122
+333009170035BRIDGEWATER TOWN                                                Grafton                            07540     108222             123122
+333009170036CAMPTON TOWN                                                    Grafton                            08660     333522             123122
+333009170037ELLSWORTH TOWN                                                  Grafton                            23860       8922             123122
+333009170038GROTON TOWN                                                     Grafton                            32180      61022             123122
+333009170039HAVERHILL TOWN                                                  Grafton                            34820     455522             123122
+333009170040HEBRON TOWN                                                     Grafton                            35220      63322             123122
+333009170041LITTLETON TOWN                                                  Grafton                            42580     590222             123122
+333009170042MONROE TOWN                                                     Grafton                            48980      80722             123122
+333009170043ORANGE TOWN                                                     Grafton                            58340      31222             123122
+333009170044PIERMONT TOWN                                                   Grafton                            61060      81822             123122
+333009170045WENTWORTH TOWN                                                  Grafton                            80500      97622             123122
+333009170046WOODSTOCK TOWN                                                  Grafton                            87060     137322             123122
+333009186519LINCOLN TOWN                                                    Grafton                            41860     177522             123122
+333009190880EASTON TOWN                                                     Grafton                            22020      26722             123122
+333009190881SUGAR HILL TOWN                                                 Grafton                            74740      58422             123122
+333009193712CANAAN TOWN                                                     Grafton                            08980     391722             123122
+333009193713PLYMOUTH TOWN                                                   Grafton                            62660     691622             063022
+333009202153BENTON TOWN                                                     Grafton                            05060      37822             123122
+333009202154THORNTON TOWN                                                   Grafton                            76740     255322             123122
+333009204921FRANCONIA TOWN                                                  Grafton                            27300     111622             123122
+333009208743BETHLEHEM TOWN                                                  Grafton                            05460     265622             123122
+333009208744ENFIELD TOWN                                                    Grafton                            24340     456422             123122
+333009208745LISBON TOWN                                                     Grafton                            42020     158722             123122
+333009208746WARREN TOWN                                                     Grafton                            78740      94722             123122
+333009208747WATERVILLE VALLEY TOWN                                          Grafton                            79380      24222             123122
+333009212064HANOVER TOWN                                                    Grafton                            33860    1155522             063022
+333011108959AMHERST TOWN                                                    Hillsborough                       01300    1141822             063022
+333011108960HOLLIS TOWN                                                     Hillsborough                       37140     812322             123122
+333011108961MILFORD TOWN                                                    Hillsborough                       48020    1651522             123122
+333011130745BEDFORD TOWN                                                    Hillsborough                       04500    2295722             123122
+333011130746FRANCESTOWN TOWN                                                Hillsborough                       27140     158022             123122
+333011130747HUDSON TOWN                                                     Hillsborough                       37940    2562022             063022
+333011130748PELHAM TOWN                                                     Hillsborough                       59940    1430622             123122
+333011130749WEARE TOWN                                                      Hillsborough                       79780     910022             123122
+333011170047ANTRIM TOWN                                                     Hillsborough                       01700     268222             123122
+333011170048BENNINGTON TOWN                                                 Hillsborough                       04900     151822             123122
+333011170049GOFFSTOWN TOWN                                                  Hillsborough                       29860    1813622             123122
+333011170050GREENFIELD TOWN                                                 Hillsborough                       31540     184522             123122
+333011170051GREENVILLE TOWN                                                 Hillsborough                       31940     211022             123122
+333011170052HILLSBOROUGH TOWN                                               Hillsborough                       36180     601922             123122
+333011170053LITCHFIELD TOWN                                                 Hillsborough                       42260     865822             123122
+333011170054LYNDEBOROUGH TOWN                                               Hillsborough                       44580     173022             123122
+333011170055MASON TOWN                                                      Hillsborough                       46260     143322             123122
+333011170056MERRIMACK TOWN                                                  Hillsborough                       47540    2745222             063022
+333011170057NEW BOSTON TOWN                                                 Hillsborough                       50740     594122             123122
+333011170058PETERBOROUGH TOWN                                               Hillsborough                       60580     674322             063022
+333011170059SHARON TOWN                                                     Hillsborough                       68820      37022             123122
+333011170060WILTON TOWN                                                     Hillsborough                       85220     383822             123122
+333011170061WINDSOR TOWN                                                    Hillsborough                       85940      23222             123122
+333011183959HANCOCK TOWN                                                    Hillsborough                       33700     165022             123122
+333011183961MONT VERNON TOWN                                                Hillsborough                       49140     271822             123122
+333011186520TEMPLE TOWN                                                     Hillsborough                       76260     143422             123122
+333011193714BROOKLINE TOWN                                                  Hillsborough                       08100     549522             123122
+333011193715NEW IPSWICH TOWN                                                Hillsborough                       51940     542922             123122
+333011202155DEERING TOWN                                                    Hillsborough                       17780     197022             123122
+333013108963ANDOVER TOWN                                                    Merrimack                          01460     238822             123122
+333013108964DANBURY TOWN                                                    Merrimack                          16980     123622             123122
+333013108965LOUDON TOWN                                                     Merrimack                          43380     569722             063022
+333013130750ALLENSTOWN TOWN                                                 Merrimack                          00660     448822             123122
+333013130751EPSOM TOWN                                                      Merrimack                          24900     482422             123122
+333013130752HOPKINTON TOWN                                                  Merrimack                          37540     582722             123122
+333013130753NORTHFIELD TOWN                                                 Merrimack                          54260     497922             123122
+333013130754SALISBURY TOWN                                                  Merrimack                          66980     146822             123122
+333013170062BOSCAWEN TOWN                                                   Merrimack                          06260     409722             123122
+333013170063BOW TOWN                                                        Merrimack                          06500     806322             063022
+333013170064BRADFORD TOWN                                                   Merrimack                          06980     173922             123122
+333013170065DUNBARTON TOWN                                                  Merrimack                          19460     291622             123122
+333013170066HENNIKER TOWN                                                   Merrimack                          35540     500622             123122
+333013170067HILL TOWN                                                       Merrimack                          35860     111522             123122
+333013170068NEWBURY TOWN                                                    Merrimack                          50900     224522             123122
+333013170069PEMBROKE TOWN                                                   Merrimack                          60020     725222             123122
+333013170070WARNER TOWN                                                     Merrimack                          78580     295122             123122
+333013170071WEBSTER TOWN                                                    Merrimack                          80020     197422             123122
+333013186521PITTSFIELD TOWN                                                 Merrimack                          61940     414322             123122
+333013190882CHICHESTER TOWN                                                 Merrimack                          12420     272922             123122
+333013193716CANTERBURY TOWN                                                 Merrimack                          09860     249622             123122
+333013193717SUTTON TOWN                                                     Merrimack                          75460     193522             123122
+333013208748HOOKSETT TOWN                                                   Merrimack                          37300    1470322             063022
+333013208749NEW LONDON TOWN                                                 Merrimack                          52100     426822             063022
+333013208750WILMOT TOWN                                                     Merrimack                          84900     140622             123122
+333015108966DANVILLE TOWN                                                   Rockingham                         17140     459622             123122
+333015108967FREMONT TOWN                                                    Rockingham                         27940     473922             123122
+333015108968KENSINGTON TOWN                                                 Rockingham                         39780     209022             123122
+333015108969NEWTON TOWN                                                     Rockingham                         52900     493422             123122
+333015108971PLAISTOW TOWN                                                   Rockingham                         62500     773522             123122
+333015130755AUBURN TOWN                                                     Rockingham                         02820     562622             123122
+333015130756EAST KINGSTON TOWN                                              Rockingham                         21380     240922             123122
+333015130757GREENLAND TOWN                                                  Rockingham                         31700     411422             123122
+333015130758KINGSTON TOWN                                                   Rockingham                         40100     642622             123122
+333015130759NEWINGTON TOWN                                                  Rockingham                         51620      83022             123122
+333015130760SANDOWN TOWN                                                    Rockingham                         67620     655122             123122
+333015170072BRENTWOOD TOWN                                                  Rockingham                         07220     461222             123122
+333015170073CANDIA TOWN                                                     Rockingham                         09300     395922             123122
+333015170074DEERFIELD TOWN                                                  Rockingham                         17460     456422             123122
+333015170075EXETER TOWN                                                     Rockingham                         25380    1529622             123122
+333015170076HAMPTON TOWN                                                    Rockingham                         33060    1595022             123122
+333015170077NEW CASTLE TOWN                                                 Rockingham                         50980      97222             063022
+333015170078NEWMARKET TOWN                                                  Rockingham                         52340     920722             063022
+333015170079NORTHWOOD TOWN                                                  Rockingham                         56820     432322             123122
+333015170080NOTTINGHAM TOWN                                                 Rockingham                         57460     517422             123122
+333015170081RYE TOWN                                                        Rockingham                         66180     547822             123122
+333015170082SALEM TOWN                                                      Rockingham                         66660    3064122             123122
+333015170083SEABROOK TOWN                                                   Rockingham                         68260     884422             123122
+333015170084WINDHAM TOWN                                                    Rockingham                         85780    1486522             123122
+333015183957ATKINSON TOWN                                                   Rockingham                         02340     716322             123122
+333015186522STRATHAM TOWN                                                   Rockingham                         74340     757922             123122
+333015190883RAYMOND TOWN                                                    Rockingham                         64020    1057322             123122
+333015193718DERRY TOWN                                                      Rockingham                         17940    3344222             063022
+333015193719LONDONDERRY TOWN                                                Rockingham                         43220    2664622             063022
+333015193720SOUTH HAMPTON TOWN                                              Rockingham                         71140      82322             123122
+333015204922CHESTER TOWN                                                    Rockingham                         12100     527822             063022
+333015204923NORTH HAMPTON TOWN                                              Rockingham                         54580     448522             063022
+333015208751EPPING TOWN                                                     Rockingham                         24660     707022             123122
+333015208752HAMPSTEAD TOWN                                                  Rockingham                         32900     861222             123122
+333015208753HAMPTON FALLS TOWN                                              Rockingham                         33460     241122             123122
+333015208754NEWFIELDS TOWN                                                  Rockingham                         51380     173322             123122
+333017108972MIDDLETON TOWN                                                  Strafford                          47700     183222             123122
+333017130761DURHAM TOWN                                                     Strafford                          19700    1644122             123122
+333017130762MADBURY TOWN                                                    Strafford                          44820     187922             123122
+333017170085BARRINGTON TOWN                                                 Strafford                          03460     923122             123122
+333017170086FARMINGTON TOWN                                                 Strafford                          26020     695122             123122
+333017170087LEE TOWN                                                        Strafford                          41460     459722             063022
+333017170088MILTON TOWN                                                     Strafford                          48660     461422             123122
+333017170089NEW DURHAM TOWN                                                 Strafford                          51220     272822             123122
+333017170090STRAFFORD TOWN                                                  Strafford                          73860     423522             123122
+333017204924ROLLINSFORD TOWN                                                Strafford                          65540     257722             123122
+333019108973CHARLESTOWN TOWN                                                Sullivan                           11380     503222             123122
+333019108974WASHINGTON TOWN                                                 Sullivan                           78980     110422             123122
+333019130763CORNISH TOWN                                                    Sullivan                           15060     161622             123122
+333019130764LEMPSTER TOWN                                                   Sullivan                           41700     117722             123122
+333019130765SUNAPEE TOWN                                                    Sullivan                           75060     350522             123122
+333019170091CROYDON TOWN                                                    Sullivan                           16340      77422             123122
+333019170092GOSHEN TOWN                                                     Sullivan                           30500      81322             123122
+333019170093GRANTHAM TOWN                                                   Sullivan                           31220     295522             063022
+333019170094LANGDON TOWN                                                    Sullivan                           40900      68822             123122
+333019170095PLAINFIELD TOWN                                                 Sullivan                           62340     241922             123122
+333019170096UNITY TOWN                                                      Sullivan                           77940     161622             123122
+333019193721ACWORTH TOWN                                                    Sullivan                           00260      89722             123122
+333019193722SPRINGFIELD TOWN                                                Sullivan                           72740     134822             123122
+333019212757NEWPORT TOWN                                                    Sullivan                           52580     637922             063022
+334001108975NEW HAMPTON VILLAGE PRECINCT                                    Belknap                                                     99  123122
+334001108976LOCHMERE VILLAGE PRECINCT                                       Belknap                                                     91  123122
+334001130768SUNRAY SHORES WATER DISTRICT                                    Belknap                                                     91  063022
+334001130769CENTER HARBOR-MOULTONBORO BAY DISTRICT                          Belknap                                                     80  123122
+334001152168TILTON NORTHFIELD FIRE DISTRICT                                 Belknap                                                     24  123122
+334001152171BELKNAP COUNTY CONSERVATION DISTRICT                            Belknap                                                     88  123122
+334001186523LACONIA HOUSING AND REDEVELOPMENT AUTHORITY                     Belknap                                                     50  033122
+334001190884GILMANTON CORNERS VILLAGE DISTRICT                              Belknap                                                     44  123122
+334001204925GUNSTOCK ACRES VILLAGE DISTRICT                                 Belknap                                                     91  123122
+334001217016TILTON NORTHFIELD WATER PRECINCT                                Belknap                                                     91  123122
+334003108977KEARSARGE LIGHTING PRECINCT                                     Carroll                                                     99  123122
+334003108979CARROLL COUNTY CONSERVATION DISTRICT                            Carroll                                                     88  123122
+334003108980EAST CONWAY VILLAGE FIRE DISTRICT                               Carroll                                                     24  123122
+334003130770FREEDOM VILLAGE WATER PRECINCT                                  Carroll                                                     91  123122
+334003130773REDSTONE FIRE DISTRICT                                          Carroll                                                     24  123122
+334003130775LOWER BARTLETT WATER PRECINCT                                   Carroll                                                     91  123122
+334003152173CENTER OSSIPEE FIRE PRECINCT                                    Carroll                                                     24  123122
+334003152174NORTH CONWAY WATER PRECINCT                                     Carroll                                                     99  123122
+334003152175OSSIPEE CORNER LIGHT AND POWER PRECINCT                         Carroll                                                     24  123122
+334003152176WEST OSSIPEE FIRE PRECINCT                                      Carroll                                                     24  123122
+334003152181EIDELWEISS VILLAGE DISTRICT                                     Carroll                                                     99  123122
+334003190885CONWAY VILLAGE FIRE DISTRICT                                    Carroll                                                     99  123122
+334003190886SANBORNVILLE WATER PRECINCT                                     Carroll                                                     91  123122
+334003190887CENTER CONWAY FIRE PRECINCT                                     Carroll                                                     24  123122
+334003206833BARTLETT VILLAGE WATER PRECINCT                                 Carroll                                                     91  123122
+334005108981WALPOLE FIRE DISTRICT                                           Cheshire                                                    24  123122
+334005130776SPOFFORD FIRE DISTRICT                                          Cheshire                                                    24  123122
+334005130778PERRY LANE LIGHTING DISTRICT                                    Cheshire                                                    44  123122
+334005130779CHESHIRE COUNTY CONSERVATION DISTRICT                           Cheshire                                                    88  123122
+334005130780KEENE HOUSING AUTHORITY                                         Cheshire                                                    50  123122
+334005152184NORTH SWANZEY WATER AND FIRE PRECINCT                           Cheshire                                                    96  123122
+334005152185NORTH WALPOLE VILLAGE DISTRICT                                  Cheshire                                                    96  123122
+334005152190GRANITE LAKE VILLAGE DISTRICT                                   Cheshire                                                    89  123122
+334005216980CHESTERFIELD FIRE DISTRICT                                      Cheshire                                                    24  123122
+334005216983FITZWILLIAM WATER DISTRICT                                      Cheshire                                                    91  123122
+334007108982COLEBROOK VILLAGE FIRE PRECINCT                                 Coos                                                        24  123122
+334007130781NORTHUMBERLAND HOUSING AUTHORITY                                Coos                                                        50  123122
+334007152191GROVETON VILLAGE PRECINCT                                       Coos                                                        24  123122
+334007152194COOS COUNTY CONSERVATION DISTRICT                               Coos                                                        88  123122
+334007152195WEST STEWARTSTOWN WATER PRECINCT                                Coos                                                        91  123122
+334007152196BERLIN HOUSING AUTHORITY                                        Coos                                                        50  063022
+334007190888LANCASTER HOUSING AUTHORITY                                     Coos                                                        50  123122
+334007202156ANDROSCOGGIN VALLEY REGIONAL REFUSE DISPOSAL DISTRICT           Coos                                                        81  123122
+334009108983BETHLEHEM VILLAGE PRECINCT                                      Grafton                                                     99  123122
+334009108985MOUNTAIN LAKES VILLAGE DISTRICT                                 Grafton                                                     91  123122
+334009130782CAMPTON VILLAGE PRECINCT                                        Grafton                                                     91  123122
+334009130784HANOVER HOUSING AUTHORITY                                       Grafton                                                     50  063022
+334009130785LEBANON HOUSING AUTHORITY                                       Grafton                                                     50  093022
+334009139265NORTH HAVERHILL WATER AND LIGHT DISTRICT                        Grafton                                                     96  123122
+334009152197HAVERHILL CORNER PRECINCT                                       Grafton                                                     99  123122
+334009152198WOODSVILLE FIRE DISTRICT                                        Grafton                                                     99  123122
+334009152201PEMI-BAKER SOLID WASTE DISTRICT                                 Grafton                                                     81  123122
+334009152205GRAFTON COUNTY CONSERVATION DISTRICT                            Grafton                                                     88  123122
+334009152206WATERVILLE ESTATES VILLAGE DISTRICT                             Grafton                                                     99  123122
+334009152207BRIDGEWATER-HEBRON SOLID WASTE MANAGEMENT DISTRICT              Grafton                                                     81  123122
+334009186524SOUTH MAIN STREET WATER DISTRICT                                Grafton                                                     91  123122
+334009216975ORFORD VILLAGE DISTRICT                                         Grafton                                                     91  123122
+334009216978BRIDGEWATER-HEBRON VILLAGE PRECINCT                             Grafton                                                     99  123122
+334011130786NASHUA HOUSING AND REDEVELOPMENT AUTHORITY                      Hillsborough                                                50  093022
+334011152208GOFFSTOWN VILLAGE WATER PRECINCT                                Hillsborough                                                91  123122
+334011152209MANCHESTER HOUSING AND REDEVELOPMENT AUTHORITY                  Hillsborough                                                50  093022
+334011152210MERRIMACK VILLAGE DISTRICT                                      Hillsborough                                                91  063022
+334011152215EMERALD LAKE VILLAGE DISTRICT                                   Hillsborough                                                99  123122
+334011152216GRASMERE VILLAGE WATER PRECINCT                                 Hillsborough                                                91  123122
+334011192759GREENVILLE ESTATES VILLAGE DISTRICT                             Hillsborough                                                80  123122
+334011202157HILLSBOROUGH COUNTY CONSERVATION DISTRICT                       Hillsborough                                                88  063022
+334011216990FOX RUN VILLAGE DISTRICT                                        Hillsborough                                                44      22
+334013108988WARNER VILLAGE WATER DISTRICT                                   Merrimack                                                   98  123122
+334013108989EPSOM VILLAGE DISTRICT                                          Merrimack                                                   91  123122
+334013130788CENTRAL HOOKSETT WATER PRECINCT                                 Merrimack                                                   91  123122
+334013130789PENACOOK BOSCAWEN WATER PRECINCT                                Merrimack                                                   91  123122
+334013130790HARDY ROAD VILLAGE DISTRICT                                     Merrimack                                                   44  123122
+334013130791ANDOVER VILLAGE DISTRICT                                        Merrimack                                                   91  123122
+334013152217ANDOVER FIRE DISTRICT                                           Merrimack                                                   24  123122
+334013152218EAST ANDOVER FIRE PRECINCT                                      Merrimack                                                   24  123122
+334013152219HOOKSETT VILLAGE WATER PRECINCT                                 Merrimack                                                   91  123122
+334013152220HOPKINTON VILLAGE PRECINCT                                      Merrimack                                                   99  123122
+334013152221NEW LONDON SPRINGFIELD WATER SYSTEM PRECINCT                    Merrimack                                                   91  123122
+334013152222B C E P SOLID WASTE DISTRICT                                    Merrimack                                                   81  123122
+334013152224MERRIMACK COUNTY CONSERVATION DISTRICT                          Merrimack                                                   88  123122
+334013152226CONCORD HOUSING AUTHORITY                                       Merrimack                                                   50  093022
+334013186525CONTOOCOOK VILLAGE PRECINCT                                     Merrimack                                                   91  123122
+334013216991HIGHLANDS VILLAGE DISTRICT                                      Merrimack                                                   98  123122
+334013217017LAKE TODD VILLAGE DISTRICT                                      Merrimack                                                   63  123122
+334013221008NORTHFIELD SEWER DISTRICT                                       Merrimack                                                   80  123122
+334015108990JENNESS BEACH VILLAGE DISTRICT                                  Rockingham                                                  99  123122
+334015108991COBBETTS POND VILLAGE DISTRICT                                  Rockingham                                                  91  123122
+334015130793RYE WATER DISTRICT                                              Rockingham                                                  91  123122
+334015130794NORTHWOOD RIDGE WATER DISTRICT                                  Rockingham                                                  91  123122
+334015152227HAMPTON BEACH VILLAGE PRECINCT                                  Rockingham                                                  99  123122
+334015152228LITTLE BOARS HEAD DISTRICT                                      Rockingham                                                  61  083122
+334015152229RYE BEACH PRECINCT                                              Rockingham                                                  99  123122
+334015152230SEABROOK BEACH VILLAGE DISTRICT                                 Rockingham                                                  89  123122
+334015152233LONDONDERRY HOUSING AND REDEVELOPMENT AUTHORITY                 Rockingham                                                  50  123122
+334015152234SEABROOK HOUSING AUTHORITY                                      Rockingham                                                  50  123122
+334015152235PORTSMOUTH HOUSING AUTHORITY                                    Rockingham                                                  50  123122
+334015152237NEWMARKET HOUSING AUTHORITY                                     Rockingham                                                  50  093022
+334015186526EXETER HOUSING AUTHORITY                                        Rockingham                                                  50  093022
+334015202158DERRY HOUSING AND REDEVELOPMENT AUTHORITY                       Rockingham                                                  50  123122
+334015204926ROCKINGHAM COUNTY CONSERVATION DISTRICT                         Rockingham                                                  88  123122
+334015204927SALEM HOUSING AUTHORITY                                         Rockingham                                                  50  093022
+334015215663SOUTHEAST REGIONAL REFUSE DISPOSAL DISTRICT                     Rockingham                                                  81      22
+334015221659BREEZY GALE VILLAGE DISTRICT                                    Rockingham                                                  44  123122
+334015225407GREATER DERRY-SALEM COOPERATIVE ALLIANCE FOR REGIONAL TRANSPORTARockingham                                                  94  093022
+334015239789MOECKEL POND VILLAGE DISTRICT                                   Rockingham                                                  89  123122
+334017108993SUNRISE LAKE VILLAGE DISTRICT                                   Strafford                                                   91  123122
+334017130796COPPLE CROWN VILLAGE DISTRICT                                   Strafford                                                   99  123122
+334017139276ROLLINSFORD WATER AND SEWER DISTRICT                            Strafford                                                   98  123122
+334017152238DOVER HOUSING AUTHORITY                                         Strafford                                                   50  063022
+334017152239COOPERATIVE ALLIANCE FOR SEACOAST TRANSPORTATION                Strafford                                                   94  093022
+334017152240SWAINS LAKE VILLAGE WATER DISTRICT                              Strafford                                                   91  123122
+334017152242STAFFORD COUNTY SOIL CONSERVATION DISTRICT                      Strafford                                                   88  123122
+334017152243SOMERSWORTH HOUSING AUTHORITY                                   Strafford                                                   50  123122
+334017152244ROCHESTER HOUSING AUTHORITY                                     Strafford                                                   50  123122
+334019108994EASTMAN VILLAGE DISTRICT                                        Sullivan                                                    91  123122
+334019108995JACKSON WATER PRECINCT                                          Sullivan                                                    91  123122
+334019130798CLAREMONT HOUSING AUTHORITY                                     Sullivan                                                    50  093022
+334019130799NEWFIELDS VILLAGE WATER AND SEWER DISTRICT                      Sullivan                                                    98  123122
+334019152246HIGHLAND HAVEN SPECIAL DISTRICT                                 Sullivan                                                    61  123122
+334019152247SULLIVAN COUNTY CONSERVATION DISTRICT                           Sullivan                                                    88  063022
+334019152248PLAINFIELD VILLAGE WATER DISTRICT                               Sullivan                                                    91  123122
+334019152249PILLSBURY LAKE VILLAGE DISTRICT                                 Sullivan                                                    91  123122
+334019152250PLYMOUTH VILLAGE WATER AND SEWER DISTRICT                       Sullivan                                                    98  123122
+334019152251MERIDEN VILLAGE WATER DISTRICT                                  Sullivan                                                    98  123122
+334019190890MILTON WATER DISTRICT                                           Sullivan                                                    91  123122
+334019192760SAWYER LAKE VILLAGE DISTRICT                                    Sullivan                                                    99  123122
+334019216992ASHUELOT POND DAM PRECINCT                                      Sullivan                                                    89  123122
+335001108996BARNSTEAD SCHOOL DISTRICT                                       Belknap                                                47125  01063022
+335001108997GILMANTON TOWN SCH DIST                                         Belknap                                                36525  01063022
+335001130800SHAKER REGIONAL SCH DIST                                        Belknap                                               116825  03063022
+335001181136ALTON TOWN SCH DIST                                             Belknap                                                42025  01063022
+335001181137INTER LAKES COOP SCH DIST                                       Belknap                                                91825  03063022
+335001194361HARTS LOCATION SCHOOL DIST 236                                  Belknap                                                  025  06063022
+335001210586GILFORD SCHOOL DISTRICT                                         Belknap                                               112625  03063022
+335001213191WINNISQUAM REGIONAL SCH DIST                                    Belknap                                               130225  03063022
+335003109000ALBANY TOWN SCH DIST                                            Carroll                                                  025  06063022
+335003109001EATON TOWN SCH DIST                                             Carroll                                                  025  06063022
+335003109002FREEDOM TOWN SCH DIST                                           Carroll                                                 4825  01063022
+335003109003MADISON TOWN SCH DIST                                           Carroll                                                12625  01063022
+335003117573MOULTONBOROUGH SCH DIST                                         Carroll                                                48825  03063022
+335003181139BARTLETT TOWN SCH DIST                                          Carroll                                                19025  01063022
+335003181140CHATHAM TOWN SCH DIST                                           Carroll                                                  025  06063022
+335003181141CONWAY TOWN SCH DIST                                            Carroll                                               154125  03063022
+335003181142JACKSON TOWN SCH DIST                                           Carroll                                                 4825  01063022
+335003181143GOVERNOR WENTWORTH REG SCHOOL DIST                              Carroll                                               213725  03063022
+335003188403WAKEFIELD TOWN SCH DIST                                         Carroll                                                45625  01063022
+335003210587TAMWORTH TOWN SCH DIST                                          Carroll                                                18525  01063022
+335005109004MARLBOROUGH TOWN SCH DIST                                       Cheshire                                               15525  01063022
+335005109005STODDARD TOWN SCH DIST                                          Cheshire                                                5825  01063022
+335005117574CHESTERFIELD SCHOOLS                                            Cheshire                                               26425  01063022
+335005117575JAFFREY RINDGE SCH DIST                                         Cheshire                                              123825  03063022
+335005117576MARLOW TOWN SCH DIST                                            Cheshire                                                5925  01063022
+335005117577WESTMORELAND SCH DIST                                           Cheshire                                               11025  01063022
+335005181144HARRISVILLE SCH DIST                                            Cheshire                                                5525  01063022
+335005181145HINSDALE SCH DIST                                               Cheshire                                               52725  03063022
+335005181146KEENE SCHOOL DISTRICT                                           Cheshire                                              306425  03063022
+335005181147NELSON TOWN SCH DIST                                            Cheshire                                                5925  01063022
+335005181148WINCHESTER SCH DIST                                             Cheshire                                               36525  01063022
+335005181150FALL MOUNTAIN REGIONAL SCHOOL DIST                              Cheshire                                              142525  03063022
+335005181151MONADNOCK REGIONAL SCHOOL DIST                                  Cheshire                                              163425  03063022
+335005224600SURRY SCHOOL DISTRICT                                           Cheshire                                                 025  06    22
+335005245742SULLIVAN SCHOOL DISTRICT                                        Cheshire                                                 025  06    22
+335007109006ERROL TOWN SCH DIST                                             Coos                                                    1225  01063022
+335007109007PITTSBURG SCH DIST                                              Coos                                                    8925  03063022
+335007109008ELLSWORTH SCHOOL DIST 162                                       Coos                                                     025  06063022
+335007117579DUMMER TOWN SCH DIST                                            Coos                                                     025  06063022
+335007117580GORHAM RANDOLPH SHELBURNE COOP SCHOOL DISTRICT                  Coos                                                   38325  03063022
+335007181152COLEBROOK SCH DIST                                              Coos                                                   31625  03063022
+335007181153COLUMBIA SCH DIST                                               Coos                                                     025  06063022
+335007181154NORTHUMBERLAND TOWN SCH DIST                                    Coos                                                   32325  03063022
+335007181156STARK SCHOOL DISTRICT                                           Coos                                                    2925  01063022
+335007181157STRATFORD TOWN SCH DIST                                         Coos                                                    6425  03063022
+335007181158WHITE MTS REGIONAL SCHOOL DIST                                  Coos                                                   97925  03063022
+335007181159MILAN TOWN SCHOOL DIST                                          Coos                                                   12025  01063022
+335007188404CLARKSVILLE SCH DIST                                            Coos                                                     025  06063022
+335007203421STEWARTSTOWN SCH DIST                                           Coos                                                    5425  01063022
+335009109009CAMPTON TOWN SCH DIST                                           Grafton                                                28025  01063022
+335009109010LISBON REGIONAL SCH DIST                                        Grafton                                                27525  03063022
+335009109011WARREN TOWN SCH DIST                                            Grafton                                                 6725  01063022
+335009109015LINCOLN-WOODSTOCK COOP SCHOOL DIST                              Grafton                                                26925  03063022
+335009109016NEWFOUND AREA SCHOOL DIST                                       Grafton                                               117125  03063022
+335009117584BETHLEHEM TOWN SCH DIST                                         Grafton                                                15125  01063022
+335009117585HAVERHILL COOP SCHOOL DIST                                      Grafton                                                65325  03063022
+335009117586LYME SCH DIST                                                   Grafton                                                19525  01063022
+335009117588WENTWORTH TOWN SCH DIST                                         Grafton                                                 6925  01063022
+335009130802PLYMOUTH TOWN SCH DIST                                          Grafton                                                38825  01063022
+335009181160BATH TOWN SCH DIST                                              Grafton                                                 6125  01063022
+335009181161BENTON TOWN SCH DIST                                            Grafton                                                  025  06063022
+335009181162HANOVER SCH DIST                                                Grafton                                                45525  01063022
+335009181163HOLDERNESS TOWN SCH DIST                                        Grafton                                                15225  01063022
+335009181164LANDAFF TOWN SCH DIST                                           Grafton                                                 2925  01063022
+335009181165LITTLETON TOWN SCH DIST                                         Grafton                                                65325  03063022
+335009181166MONROE TOWN SCH DIST                                            Grafton                                                 9225  01063022
+335009181167PIERMONT TOWN SCH DIST                                          Grafton                                                 5425  01063022
+335009181168THORNTON TOWN SCH DIST                                          Grafton                                                18525  01063022
+335009181169PEMI-BAKER COOP SCHOOL DIST                                     Grafton                                                65225  02063022
+335009181170SOUHEGAN COOP DISTRICT                                          Grafton                                                70425  02063022
+335009181172DRESDEN SCHOOL DIST                                             Grafton                                               101725  03063022
+335009181173LAFAYETTE REGIONAL SCH DIST                                     Grafton                                                 8825  01063022
+335009181174WATERVILLE VALLEY SCHOOL DIST                                   Grafton                                                 5125  01063022
+335009186528PROFILE SCH DIST                                                Grafton                                                21325  02063022
+335009188405ASHLAND TOWN SCH DIST                                           Grafton                                                15925  01063022
+335009203422LEBANON SCH DIST                                                Grafton                                               163825  03063022
+335009203423RUMNEY TOWN SCH DIST                                            Grafton                                                 8525  01063022
+335009210588MASCOMA VALLEY REG SCHOOL DIST                                  Grafton                                               109825  03063022
+335011109017AMHERST SCHOOL DISTRICT                                         Hillsborough                                          134825  01063022
+335011109018GOFFSTOWN SCH DIST                                              Hillsborough                                          277325  03063022
+335011109019HOLLIS TOWN SCH DIST                                            Hillsborough                                           66625  01063022
+335011109020LITCHFIELD SCHOOL DISTRICT                                      Hillsborough                                          120725  03063022
+335011109021PELHAM SCH DIST                                                 Hillsborough                                          168825  03063022
+335011181175MERRIMACK TOWN SCHOOL DISTRICT                                  Hillsborough                                          357025  03063022
+335011181176HUDSON TOWN SCH DIST                                            Hillsborough                                          306525  03063022
+335011181178MONT VERNON SCHOOL DISTRICT                                     Hillsborough                                           21125  01063022
+335011181179WEARE SCHOOL DISTRICT                                           Hillsborough                                           89725  01063022
+335011181180WINDSOR TOWN SCH DIST                                           Hillsborough                                             025  06063022
+335011181181HOLLIS-BROOKLINE COOP 260                                       Hillsborough                                          114125  02063022
+335011181184CONTOOCOOK VALLEY SCH DISTRICT                                  Hillsborough                                          197525  03063022
+335011181185MASCENIC REGIONAL SCHOOL DISTRICT                               Hillsborough                                           92025  03063022
+335011188406BEDFORD SCHOOL DISTRICT                                         Hillsborough                                          416925  03063022
+335011188407WILTON-LYNDEBOROUGH COOP SCH DIST                               Hillsborough                                           56525  03063022
+335011203424NEW BOSTON TOWN SCH DIST                                        Hillsborough                                           51425  01063022
+335011210589BROOKLINE TOWN SCH DIST                                         Hillsborough                                           58225  01063022
+335011210590MILFORD SCHOOL DISTRICT                                         Hillsborough                                          213125  03063022
+335011213041HILLSBORO DEERING COOPERATN SCH DIST                            Hillsborough                                          104625  03063022
+335011224776MASON SCHOOL DISTRICT                                           Hillsborough                                           10325  01    22
+335013109023ALLENSTOWN SCHOOL DISTRICT                                      Merrimack                                              33925  01063022
+335013109024EPSOM TOWN SCH DIST                                             Merrimack                                              39425  01063022
+335013117595DUNBARTON SCH DIST                                              Merrimack                                              25525  01063022
+335013117596HILL SCHOOL DISTRICT                                            Merrimack                                               6325  01063022
+335013117597HOPKINTON SCH DIST                                              Merrimack                                              94025  03063022
+335013181186ANDOVER TOWN SCH DIST                                           Merrimack                                              18825  01063022
+335013181187CHICHESTER TOWN SCH DIST                                        Merrimack                                              20025  01063022
+335013181188CONCORD CITY SCH DIST                                           Merrimack                                             403725  03063022
+335013181189HENNIKER TOWN SCH DIST                                          Merrimack                                              40125  01063022
+335013181190HOOKSETT SCH DIST                                               Merrimack                                             126525  01063022
+335013181191PEMBROKE SCHOOL DISTRICT                                        Merrimack                                             143625  03063022
+335013181193JOHN STARK REG SCHOOL DISTRICT                                  Merrimack                                              61225  02063022
+335013181194KEARSARGE REGIONAL SCHOOL DIST                                  Merrimack                                             173425  03063022
+335013188408MERRIMACK VALLEY SCHOOL DISTRICT                                Merrimack                                             224225  03063022
+335013190891PITTSFIELD TOWN SCH DIST                                        Merrimack                                              52525  03063022
+335013212824BOW TOWN SCHOOL DIST                                            Merrimack                                             166525  03063022
+335015109027HAMPSTEAD SCHOOL DIST                                           Rockingham                                             83625  01063022
+335015117600AUBURN TOWN SCH DIST                                            Rockingham                                             65925  01063022
+335015117601CHESTER TOWN SCH DIST                                           Rockingham                                             50525  01063022
+335015117602EAST KINGSTON TOWN SCH                                          Rockingham                                             13225  01063022
+335015117603FREMONT TOWN SCH DIST                                           Rockingham                                             38025  01063022
+335015117604HAMPTON TOWN SCH DIST                                           Rockingham                                             94925  01063022
+335015117605LONDONDERRY SCHOOL DISTRICT                                     Rockingham                                            412825  03063022
+335015117606NORTHWOOD TOWN SCH DIST                                         Rockingham                                             39125  01063022
+335015117607RYE SCHOOL DIST                                                 Rockingham                                             40025  01063022
+335015117608SALEM SCHOOL DIST                                               Rockingham                                            361125  03063022
+335015117609STRATHAM TOWN SCH DIST                                          Rockingham                                             52125  01063022
+335015117612SANBORN REGIONAL SCHOOL DISTRICT                                Rockingham                                            140025  03063022
+335015139278EXETER REGION COOPERATIVE SCHOOL DISTRICT                       Rockingham                                            240625  03063022
+335015181195BRENTWOOD TOWN SCH DIST                                         Rockingham                                             29325  01063022
+335015181196DEERFIELD TOWN SCH DIST                                         Rockingham                                             53325  01063022
+335015181197DERRY COOP SCH DIST                                             Rockingham                                            313525  01063022
+335015181198EPPING SCHOOL DISTRICT                                          Rockingham                                             88725  03063022
+335015181199EXETER SCHOOL DISTRICT                                          Rockingham                                             83325  01063022
+335015181200GREENLAND TOWN SCH DIST                                         Rockingham                                             37325  01063022
+335015181201HAMPTON FALLS TOWN SCH                                          Rockingham                                             18525  01063022
+335015181202KENSINGTON TOWN SCH DIST                                        Rockingham                                             13625  01063022
+335015181203NEW CASTLE TOWN SCH DIST                                        Rockingham                                              2725  01063022
+335015181204NORTH HAMPTON TOWN SCH                                          Rockingham                                             30425  01063022
+335015181205SOUTH HAMPTON TOWN SCH DIST                                     Rockingham                                              9025  01063022
+335015181208WINNACUNNET COOP SCHOOL DIST                                    Rockingham                                            107225  02063022
+335015181209TIMBERLANE REGIONAL SCHOOL DIST                                 Rockingham                                            331625  03063022
+335015202159NEWFIELDS TOWN SCH DIST                                         Rockingham                                             11825  01063022
+335015210591NEWMARKET TOWN SCH DIST                                         Rockingham                                             97025  03063022
+335015210592RAYMOND SCHOOL DIST                                             Rockingham                                            118125  03063022
+335015210593WINDHAM TOWN SCH DIST                                           Rockingham                                            301325  03063022
+335015211387CANDIA TOWN SCH DIST                                            Rockingham                                             28325  01063022
+335015212758SEABROOK SCH DIST                                               Rockingham                                             66325  01063022
+335015213126NEWINGTON TOWN SCH DIST                                         Rockingham                                              5125  01063022
+335015213192NOTTINGHAM TOWN SCH DIST                                        Rockingham                                             50725  01063022
+335017109030BARRINGTON SCH DIST                                             Strafford                                              95125  01063022
+335017117613FARMINGTON TOWN SCH DIST                                        Strafford                                              79725  03063022
+335017181210MIDDLETON SCHOOL DISTRICT                                       Strafford                                                025  06063022
+335017181211ROLLINSFORD TOWN SCH DIST                                       Strafford                                              12925  01063022
+335017181212STRAFFORD TOWN SCH DIST                                         Strafford                                              40325  01063022
+335017188409OYSTER RIVER COOP SCH DIST                                      Strafford                                             214625  03063022
+335017210594MILTON TOWN SCH DIST                                            Strafford                                              51325  03063022
+335019109032UNITY SCHOOL DIST                                               Sullivan                                               10025  01063022
+335019117615LEMPSTER SCHOOL DISTRICT                                        Sullivan                                               11525  01063022
+335019117616WASHINGTON TOWN SCH DIST                                        Sullivan                                                5225  01063022
+335019181213CORNISH SCHOOL DISTRICT                                         Sullivan                                               12525  01063022
+335019181214CROYDON TOWN SCH DIST                                           Sullivan                                                4625  01063022
+335019181215GRANTHAM TOWN SCH DIST                                          Sullivan                                               27125  01063022
+335019181216NEWPORT TOWN SCH DIST                                           Sullivan                                               81925  03063022
+335019181217SUNAPEE TOWN SCH DIST                                           Sullivan                                               37525  03063022
+335019203425CLAREMONT SCHOOL DISTRICT                                       Sullivan                                              167525  03063022
+335019203426PLAINFIELD SCHOOL DIST                                          Sullivan                                               20825  01063022
+335019245144GOSHEN SCHOOL DISTRICT                                          Sullivan                                                 025  06    22

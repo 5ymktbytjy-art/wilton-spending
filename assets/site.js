@@ -9,6 +9,7 @@
     ["spending.html", "Spending"],
     ["savings.html", "Savings & projects"],
     ["meetings.html", "Meetings"],
+    ["census.html", "Census data"],
     ["sources.html", "Sources & method"],
     ["about.html", "About"],
   ];
@@ -375,6 +376,60 @@
       const ys = Object.keys(d.site.reports).sort().reverse();
       fill("report-list", tableHTML(["Fiscal year", "Report", "Pages used for spending figures"],
         ys.map((y) => [y, `<a href="${d.site.reports[y]}" target="_blank" rel="noopener">Annual Report of the Town Officers, ${y} (PDF)</a>`, `<span class="src">${catSrc(d, y)}</span>`]), [false, false, false], true));
+    },
+    // ---------- census page: data/census.csv (+ data/govfin.csv for the Census of Governments) ----------
+    async census(d) {
+      const { site } = d;
+      const opt = (f) => fetch("data/" + f, { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).then((t) => (t.trim() ? parseCSV(t) : [])).catch(() => []);
+      const [rows, gov] = await Promise.all([opt("census.csv"), opt("govfin.csv")]);
+      const num = (r) => {
+        const v = +r.value, m = r.moe ? +r.moe : null;
+        const f = r.unit === "dollars" ? usd : r.unit === "percent" ? (x) => x.toFixed(1) + "%" : r.unit === "years" || r.unit === "number" ? (x) => x.toFixed(1) : (x) => Math.round(x).toLocaleString("en-US");
+        return { v: f(v), m: m == null ? "" : "±" + (r.unit === "dollars" ? usd(m) : r.unit === "percent" ? m.toFixed(1) + " pts" : r.unit === "count" ? Math.round(m).toLocaleString("en-US") : m.toFixed(1)) };
+      };
+      const srcOf = (r) => `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_name)}</a>` +
+        (r.official_url ? ` · <a href="${esc(r.official_url)}" target="_blank" rel="noopener">data.census.gov table ${esc(r.table)}</a>` : "");
+      const drafts = rows.filter((r) => r.status !== "official").length + gov.filter((r) => r.status && r.status !== "official").length;
+      if (drafts) fill("census-status", `<p class="note"><b>Draft:</b> ${drafts} figure${drafts === 1 ? " is" : "s are"} copied from sites that republish Census Bureau data and still need${drafts === 1 ? "s" : ""} checking against data.census.gov. They are marked "draft" below.</p>`);
+      const tag = (r) => (r.status === "official" ? "" : ' <span class="tag">draft</span>');
+
+      ["people", "income", "housing"].forEach((g) => {
+        const rs = rows.filter((r) => r.group === g);
+        fill(g + "-table", rs.length ? tableHTML(["Measure", "Figure", "Margin of error", "Period", "Source"],
+          rs.map((r) => { const x = num(r); return [esc(r.label) + tag(r), `<b>${x.v}</b>`, x.m, esc(r.period), `<span class="src">${srcOf(r)}</span>`]; }),
+          [false, true, true, false, false], true) : '<p class="sub">No figures added yet.</p>');
+      });
+
+      const pick = (label) => rows.find((r) => r.label === label);
+      const tiles = [["Population", "Population, 2020 Census"], ["Median household income", "Median household income"], ["Median value of owner-occupied homes", "Median home value (owner-occupied)"], ["Median age", "Median age"]]
+        .map(([l, k]) => { const r = pick(l); if (!r) return ""; const x = num(r);
+          return `<div class="tile"><div class="k">${esc(k)}</div><div class="v">${x.v}</div><div class="n">${esc(r.period)}${x.m ? ", " + x.m : ""}${tag(r)}<span class="cite">Source: ${srcOf(r)}</span></div></div>`; }).join("");
+      fill("census-tiles", tiles);
+
+      const pop = pick("Population");
+      const t = yearTotals(d.categories), ys = Object.keys(t).sort();
+      if (pop && ys.length) {
+        const P = +pop.value, L = ys[ys.length - 1], F = ys[0];
+        const per = (y) => t[y].actual / P;
+        fill("pr-take", `Operating spending in ${L} was <b>${usd(t[L].actual)}</b>. Divided by the 2020 Census population of <b>${P.toLocaleString("en-US")}</b>, that is <b>${usd(per(L))} per resident</b>${F !== L ? `, compared with ${usd(per(F))} in ${F}` : ""}.`);
+        fill("pr-bars", hbars(ys.map((y) => ({ label: y, value: per(y), cls: y === "2018" ? "muted" : "" })), { fmt: usd }));
+        fill("pr-table", tableHTML(["Year", "Operating spending", "2020 Census population", "Per resident", "Spending source"],
+          ys.map((y) => [y, usd(t[y].actual), P.toLocaleString("en-US"), `<b>${usd(per(y))}</b>`, `<span class="src">${catSrc(d, y)}</span>`]), [false, true, true, true, false], true));
+        fill("pr-note", `Every year is divided by the same 2020 Census count. Spending is not adjusted for inflation.${ys.includes("2018") ? " 2018 (gray) is not directly comparable; see the Spending page." : ""}`);
+        fill("pr-src", srcLine(`spending: each year's budget summary (links in the table above); population: ${srcOf(pop)}`));
+      }
+
+      if (!gov.length) {
+        fill("govfin-body", '<p class="note">Not yet added. The figures will come from the Census Bureau\'s <a href="https://www.census.gov/data/datasets/2022/econ/local/public-use-datasets.html" target="_blank" rel="noopener">2022 Individual Unit File</a> for local governments.</p>');
+      } else {
+        const sect = (c) => gov.filter((r) => r.category === c);
+        fill("govfin-body", ["Revenue", "Spending", "Debt"].filter((c) => sect(c).length).map((c) => {
+          const rs = sect(c).map((r) => ({ label: r.item, value: +r.amount })).sort((a, b) => b.value - a.value);
+          return `<h3>${c}</h3>` + hbars(rs, { fmt: usd }) +
+            `<details><summary>See the ${c.toLowerCase()} figures with their Census item codes</summary>` +
+            tableHTML(["Item", "Amount", "Census item code", "Per resident"], sect(c).map((r) => [esc(r.item), usd(+r.amount), esc(r.item_code), pop ? usd(+r.amount / +pop.value) : ""]), [false, true, false, true], true) + "</details>";
+        }).join("") + `<p class="src">${srcLine([...new Set(gov.map((r) => `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_name)}</a>`))].join("; "))}</p>`);
+      }
     },
     about() {},
     meetings(d) { renderMeetings(d.site); },

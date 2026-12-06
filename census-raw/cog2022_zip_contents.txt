@@ -1,0 +1,6 @@
+2022_Individual_Unit_files/	0
+2022_Individual_Unit_files/2022 S&L Public Use Files Technical Documentation.pdf	507380
+2022_Individual_Unit_files/2022 SandL Public Use Files Disclaimer.pdf	184974
+2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt	45478196
+2022_Individual_Unit_files/22statetypepu.txt	1448920
+2022_Individual_Unit_files/Fin_PID_2022.txt	13305348

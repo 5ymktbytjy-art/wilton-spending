@@ -1,0 +1,25 @@
+010000226085ALABAMA                                                                                                   492153222             093022
+011001100001AUTAUGA COUNTY                                                  Autauga                            99001    5614522             093022
+011003160514BALDWIN COUNTY                                                  Baldwin                            99003   22928722             093022
+011005189541BARBOUR COUNTY                                                  Barbour                            99005    2458922             093022
+011007183723BIBB COUNTY                                                     Bibb                               99007    2213622             093022
+011009160515BLOUNT COUNTY                                                   Blount                             99009    5787922             093022
+011011122484BULLOCK COUNTY                                                  Bullock                            99011     997622             093022
+011013100002BUTLER COUNTY                                                   Butler                             99013    1950422             093022
+011015122485CALHOUN COUNTY                                                  Calhoun                            99015   11346922             093022
+011017160516CHAMBERS COUNTY                                                 Chambers                           99017    3286522             093022
+011019122486CHEROKEE COUNTY                                                 Cherokee                           99019    2629422             093022
+011021100004CHILTON COUNTY                                                  Chilton                            99021    4439722             093022
+011023122487CHOCTAW COUNTY                                                  Choctaw                            99023    1241822             093022
+011025122488CLARKE COUNTY                                                   Clarke                             99025    2329122             093022
+011027160517CLAY COUNTY                                                     Clay                               99027    1311222             093022
+011029122489CLEBURNE COUNTY                                                 Cleburne                           99029    1496722             093022
+011031160518COFFEE COUNTY                                                   Coffee                             99031    5323022             093022
+011033211968COLBERT COUNTY                                                  Colbert                            99033    5541122             093022
+011035100005CONECUH COUNTY                                                  Conecuh                            99035    1185122             093022
+011037189542COOSA COUNTY                                                    Coosa                              99037    1065022             093022
+011039160519COVINGTON COUNTY                                                Covington                          99039    3693022             093022
+011041160520CRENSHAW COUNTY                                                 Crenshaw                           99041    1368122             093022
+011043122490CULLMAN COUNTY                                                  Cullman                            99043    8451522             093022
+011045100006DALE COUNTY                                                     Dale                               99045    4895922             093022
+011047160521DALLAS COUNTY                                                   Dallas                             99047    3609822             093022

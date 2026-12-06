@@ -63,7 +63,7 @@ try:
             continue
         t = data.decode("latin-1"); texts[n] = t.splitlines()
         open(f"{OUT}/cog2022_head_{base}.txt", "w").write("\n".join(texts[n][:25]))
-        hits = [l for l in texts[n] if re.search(r"\bWILTON\b", l, re.I)]
+        hits = [l for l in texts[n] if re.search(r"(?<![A-Z])WILTON(?![A-Z])", l, re.I)]
         if hits:
             open(f"{OUT}/cog2022_wilton_{base}.txt", "w").write("\n".join(hits))
             for l in hits:

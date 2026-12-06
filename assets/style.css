@@ -182,3 +182,7 @@ details[open] summary { margin-bottom: 8px; }
 .brief-k { font-weight: 600; font-size: 14px; margin: 8px 0 0; }
 .tag { background: #fff4d6; color: #3d2e00; border-radius: 4px; padding: 1px 6px; font-size: 13px; }
 @media (prefers-color-scheme: dark) { .tag { background: #2e2610; color: #f5e2a8; } }
+.minutes { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--s1); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+.minutes h3 { font-size: 15px; margin: 0 0 6px; }
+.minutes ul { margin: 0; padding-left: 18px; }
+.minutes li { margin: 6px 0; font-size: 15px; }

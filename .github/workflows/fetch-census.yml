@@ -1,0 +1,28 @@
+# One-time: fetch Census Bureau figures for Wilton into census-raw/ on this branch.
+# Removed again before the pull request is merged.
+name: Fetch Census data (one-time)
+on:
+  push:
+    branches: [claude/project-thread-b7e9wr]
+    paths: [tools/fetch_census.py, .github/workflows/fetch-census.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/fetch_census.py
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add census-raw
+          git commit -m "Add raw Census Bureau files for Wilton" || exit 0
+          git push

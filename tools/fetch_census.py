@@ -70,6 +70,12 @@ try:
                 m = re.match(r"\s*\"?(\d{9,14})", l)
                 if m and (m.group(1).startswith("33") or re.search(r"\bNH\b|NEW HAMPSHIRE", l, re.I)): ids.add(m.group(1))
     log.append(f"CoG Wilton NH ids: {sorted(ids)}")
+    # every New Hampshire unit in the file (ID starts with FIPS 33), to show which towns are included
+    for n, lines in texts.items():
+        if os.path.basename(n).startswith("Fin_PID"):
+            nh = [l for l in lines if l.startswith("33")]
+            open(f"{OUT}/cog2022_nh_units.txt", "w").write("\n".join(nh))
+            log.append(f"CoG NH units in file: {len(nh)} (townships: {sum(1 for l in nh if l[2] == '3')})")
     for n, lines in texts.items():
         rows = [l for l in lines if any(l.lstrip(' "').startswith(i) for i in ids)]
         if rows: open(f"{OUT}/cog2022_rows_{os.path.basename(n)}.txt", "w").write("\n".join(rows))
